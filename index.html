@@ -1523,6 +1523,7 @@
         let logoTapTimer = null;
         let pasteTargetId = null;
         let hasAutoShownPromoThisSession = false;
+        const deletedBookingIds = new Set(JSON.parse(localStorage.getItem('slb_v12_deleted_bookings') || '[]'));
 
         // =====================================================================
         // FIREBASE REALTIME DATABASE (SINCRONIZAÇÃO EM TEMPO REAL)
@@ -1564,12 +1565,12 @@
             const mergedPromo = Object.assign({}, DEFAULT_PROMO_POPUP, raw.promoPopup || {});
             const staffArr = normalizeArrayField(raw.equipe || raw.staff, DEFAULT_STAFF).map(st => ({
                 ...st,
-                serviceIds: normalizeArrayField(st.serviceIds, [])
-            }));
-            const bookingsArr = normalizeArrayField(raw.agendamentos || raw.bookings, DEFAULT_BOOKINGS).map(b => ({
-                ...b,
-                segments: normalizeArrayField(b.segments, [])
-            }));
+            const bookingsArr = normalizeArrayField(raw.agendamentos || raw.bookings, DEFAULT_BOOKINGS)
+                .map(b => ({
+                    ...b,
+                    segments: normalizeArrayField(b.segments, [])
+                }))
+                .filter(b => b && b.id && !deletedBookingIds.has(String(b.id)));
             const cfg = raw.configuracoes || raw.siteContent || {};
             const mergedSite = Object.assign({}, DEFAULT_SITE_CONTENT, cfg);
             mergedSite.instagrams = normalizeArrayField(mergedSite.instagrams, DEFAULT_SITE_CONTENT.instagrams);
@@ -1649,6 +1650,7 @@
                 localStorage.setItem('slb_v12_slots', JSON.stringify(state.slots));
                 localStorage.setItem('slb_v12_weekdays', JSON.stringify(state.weekdays));
                 localStorage.setItem('slb_v12_bookings', JSON.stringify(state.bookings));
+                localStorage.setItem('slb_v12_deleted_bookings', JSON.stringify(Array.from(deletedBookingIds)));
                 localStorage.setItem('slb_v12_pin', state.proPin);
             } catch (err) {
                 showToast('Atenção de Armazenamento', 'Limite de espaço local atingido. Use uma foto menor.');
@@ -1661,6 +1663,14 @@
 
             if (rtdbInstance) {
                 try {
+                    // Gravamos agendamentos como mapa por ID para facilitar exclusões pontuais e sincronização limpa
+                    const bookingsMap = {};
+                    (state.bookings || []).forEach(b => {
+                        if (b && b.id && !deletedBookingIds.has(String(b.id))) {
+                            bookingsMap[String(b.id)] = b;
+                        }
+                    });
+
                     rtdbInstance.ref(RTDB_ROOT_PATH).set({
                         categorias: state.categories,
                         servicos: state.services,
@@ -1670,12 +1680,45 @@
                         configuracoes: state.siteContent,
                         slots: state.slots,
                         weekdays: state.weekdays,
-                        agendamentos: state.bookings,
+                        agendamentos: bookingsMap,
                         proPin: state.proPin,
                         updatedAt: Date.now()
                     }).catch(() => {});
                 } catch (e) {}
             }
+        }
+
+        function removeBookingFromFirebase(bookingId) {
+            if (!rtdbInstance || !bookingId) return Promise.resolve();
+            const idStr = String(bookingId);
+            const rootRef = rtdbInstance.ref(RTDB_ROOT_PATH);
+
+            // Remove tanto do caminho em mapa quanto de eventual array no Realtime Database
+            const directMapRef = rootRef.child(`agendamentos/${idStr}`);
+            const legacyArrRef = rootRef.child(`bookings/${idStr}`);
+
+            return Promise.all([
+                directMapRef.remove().catch(() => {}),
+                legacyArrRef.remove().catch(() => {}),
+                rootRef.child('agendamentos').once('value').then(snap => {
+                    const val = snap.val();
+                    if (Array.isArray(val)) {
+                        const filtered = val.filter(item => item && String(item.id) !== idStr);
+                        return rootRef.child('agendamentos').set(filtered);
+                    }
+                    if (val && typeof val === 'object') {
+                        const updates = {};
+                        Object.entries(val).forEach(([key, item]) => {
+                            if (key === idStr || (item && String(item.id) === idStr)) {
+                                updates[key] = null;
+                            }
+                        });
+                        if (Object.keys(updates).length > 0) {
+                            return rootRef.child('agendamentos').update(updates);
+                        }
+                    }
+                }).catch(() => {})
+            ]);
         }
 
         function initFirebaseRealtimeSync() {
@@ -1709,233 +1752,14 @@
         }
 
         // =====================================================================
-        // UTILITÁRIOS DE DATA, HORA E FORMATAÇÃO
-        // =====================================================================
-        function formatDateBR(dateISO) {
-            if (!dateISO || !dateISO.includes('-')) return dateISO || '';
-            const [y, m, d] = dateISO.split('-');
-            return `${d}/${m}/${y}`;
-        }
-
-        function getDayOfWeekName(dateISO) {
-            const names = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-            const d = new Date(dateISO + 'T00:00:00');
-            return isNaN(d.getTime()) ? '' : names[d.getDay()];
-        }
-
-        function getMonthTabLabel(dateISO) {
-            const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-            if (!dateISO || !dateISO.includes('-')) return 'Geral';
-            const [y, m] = dateISO.split('-');
-            const mIdx = parseInt(m, 10) - 1;
-            return `${months[mIdx] || 'Mês'}/${String(y).slice(-2)}`;
-        }
-
-        function getYearTabLabel(dateISO) {
-            if (!dateISO || !dateISO.includes('-')) return 'Consolidado Anual';
-            const [y] = dateISO.split('-');
-            return `Consolidado ${y}`;
-        }
-
-        function extractSpreadsheetId(url) {
-            if (!url) return DEFAULT_SPREADSHEET_ID;
-            const match = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-            return match ? match[1] : DEFAULT_SPREADSHEET_ID;
-        }
-
-        function getInitials(name) {
-            if (!name) return 'SL';
-            const parts = name.trim().split(/\s+/);
-            if (parts.length >= 2) {
-                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-            }
-            return name.substring(0, 2).toUpperCase();
-        }
-
-        function compressImageFile(file, maxDim, callback) {
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                const img = new Image();
-                img.onload = function() {
-                    let w = img.width;
-                    let h = img.height;
-                    if (w > maxDim || h > maxDim) {
-                        if (w > h) {
-                            h = Math.round((h * maxDim) / w);
-                            w = maxDim;
-                        } else {
-                            w = Math.round((w * maxDim) / h);
-                            h = maxDim;
-                        }
-                    }
-                    const canvas = document.createElement('canvas');
-                    canvas.width = w;
-                    canvas.height = h;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, w, h);
-                    const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
-                    callback(dataUrl);
-                };
-                img.src = evt.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function timeToMinutes(hhmm) {
-            const [h, m] = hhmm.split(':').map(Number);
-            return h * 60 + m;
-        }
-
-        function minutesToTime(totalMin) {
-            const h = Math.floor(totalMin / 60);
-            const m = totalMin % 60;
-            return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-        }
-
-        function formatDuration(mins) {
-            const totalMins = Math.round(Number(mins || 0));
-            const hoursDecimal = totalMins / 60;
-            const horasFormatadas = String(Number(hoursDecimal.toFixed(2))).replace('.', ',');
-            if (totalMins > 0 && totalMins % 60 !== 0) {
-                return `${horasFormatadas}h (${totalMins} min)`;
-            }
-            return `${horasFormatadas}h`;
-        }
-
-        function hoursToMinutes(hoursVal) {
-            const h = parseFloat(String(hoursVal).replace(',', '.'));
-            if (isNaN(h) || h <= 0) return 0;
-            return Math.round(h * 60);
-        }
-
-        function minutesToHoursInput(mins) {
-            const h = Number(mins || 60) / 60;
-            return Number(h.toFixed(2));
-        }
-
-        function formatPriceLabel(price, priceFrom = false) {
-            const val = Number(price || 0);
-            if (val <= 0) return 'Sob consulta';
-            const formatted = `R$ ${val.toFixed(2).replace('.', ',')}`;
-            return priceFrom ? `A partir de ${formatted}` : formatted;
-        }
-
-        function findCatalogItemById(id) {
-            const srv = state.services.find(s => s.id === id);
-            if (srv) {
-                return {
-                    id: srv.id,
-                    name: srv.name,
-                    duration: parseInt(srv.duration || 60, 10),
-                    price: Number(srv.price || 0),
-                    priceFrom: Boolean(srv.priceFrom),
-                    isCombo: false
-                };
-            }
-            const cmb = (state.combos || []).find(c => c.id === id);
-            if (cmb) {
-                return {
-                    id: cmb.id,
-                    name: cmb.name,
-                    duration: parseInt(cmb.duration || 90, 10),
-                    price: Number(cmb.price || 0),
-                    priceFrom: Boolean(cmb.priceFrom),
-                    staffName: cmb.staffName || '',
-                    isCombo: true
-                };
-            }
-            return null;
-        }
-
-        // =====================================================================
-        // INICIALIZAÇÃO DA PÁGINA
-        // =====================================================================
-        window.onload = function() {
-            document.getElementById('booking-date').setAttribute('min', todayISO);
-            document.getElementById('current-pin-display').innerText = state.proPin;
-
-            bindSecretPanelTriggers();
-            renderSiteContent();
-            renderClientServices();
-            renderCatalogShowcase();
-            renderPublicProfessionals();
-            renderProStaffFilter();
-            renderProBookings();
-            renderProCategories();
-            renderProServices();
-            renderProCombos();
-            renderPromoPopupConfig();
-            renderProStaff();
-            renderProConfig();
-
-            const bannerPromoBtn = document.getElementById('banner-promo-btn');
-            if (bannerPromoBtn) {
-                bannerPromoBtn.classList.toggle('hidden', !state.promoPopup.active);
-            }
-
-            initFirebaseRealtimeSync();
-
-            const params = new URLSearchParams(window.location.search);
-            const hash = window.location.hash.toLowerCase();
-            if (params.get('modo') === 'profissional' || hash === '#painel' || hash === '#painel-profissional') {
-                openProAccessDirect();
-            } else if (state.promoPopup.active && !hasAutoShownPromoThisSession) {
-                hasAutoShownPromoThisSession = true;
-                setTimeout(() => openPromoPopupModal(false), 550);
-            }
-        };
-
-        // =====================================================================
-        // NAVEGAÇÃO PRINCIPAL
-        // =====================================================================
-        function navigateMainTab(tabName) {
-            document.getElementById('pro-dashboard').classList.add('hidden');
-            document.getElementById('public-container').classList.remove('hidden');
-
-            ['agendar', 'servicos', 'consultar', 'equipe', 'sobre'].forEach(t => {
-                const sec = document.getElementById(`tab-${t}`);
-                if (sec) sec.classList.toggle('hidden', t !== tabName);
-            });
-
-            document.querySelectorAll('.nav-link').forEach(btn => {
-                const isTarget = btn.getAttribute('data-nav') === tabName;
-                if (btn.closest('#mobile-nav-drawer')) {
-                    btn.className = isTarget
-                        ? 'nav-link w-full text-left px-3 py-2 rounded-xl text-xs font-bold bg-gold text-olive-deep flex items-center justify-between'
-                        : 'nav-link w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-cream hover:bg-white/10 flex items-center justify-between';
-                } else {
-                    btn.className = isTarget
-                        ? 'nav-link px-3 py-1.5 rounded-xl text-xs font-bold transition-all bg-gold text-olive-deep shadow-sm'
-                        : 'nav-link px-3 py-1.5 rounded-xl text-xs font-semibold text-cream/90 hover:text-gold hover:bg-white/10 transition-all';
-                }
-            });
-
-            const drawer = document.getElementById('mobile-nav-drawer');
-            if (!drawer.classList.contains('hidden')) {
-                drawer.classList.add('hidden');
-                document.getElementById('mobile-menu-icon').className = 'fa-solid fa-bars';
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function toggleMobileMenu() {
-            const drawer = document.getElementById('mobile-nav-drawer');
-            const icon = document.getElementById('mobile-menu-icon');
-            const isHidden = drawer.classList.contains('hidden');
-            drawer.classList.toggle('hidden');
-            icon.className = isHidden ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-        }
-
-        // =====================================================================
-        // PORTA SECRETA DUPLA (3 TOQUES NA LOGO + 1 TOQUE EM DIREITOS RESERVADOS)
+        // PORTA SECRETA DUPLA (3 TOQUES RÁPIDOS NA LOGO + 1 TOQUE EM DIREITOS RESERVADOS)
         // =====================================================================
         function triggerSecretTapFeedback(el) {
             if (!el) return;
             el.classList.remove('tap-feedback');
             void el.offsetWidth;
             el.classList.add('tap-feedback');
-            setTimeout(() => el.classList.remove('tap-feedback'), 150);
+            setTimeout(() => el.classList.remove('tap-feedback'), 140);
         }
 
         function handleSecretLogoTap(sourceEl) {
@@ -1947,7 +1771,8 @@
             }
 
             const now = Date.now();
-            if (logoTapCount > 0 && (now - logoTapTimer) > 1800) {
+            // Janela de 1.2s para 3 toques rápidos consecutivos (sem exigência de toque longo)
+            if (logoTapCount > 0 && (now - logoTapTimer) > 1200) {
                 logoTapCount = 0;
             }
 
@@ -1969,7 +1794,7 @@
 
                 let lastPointerHandledAt = 0;
 
-                el.addEventListener('pointerup', function(ev) {
+                el.addEventListener('pointerdown', function(ev) {
                     if (ev.pointerType === 'mouse' && ev.button !== 0) return;
                     lastPointerHandledAt = Date.now();
                     ev.preventDefault();
@@ -1978,7 +1803,7 @@
                 });
 
                 el.addEventListener('click', function(ev) {
-                    if (Date.now() - lastPointerHandledAt < 450) {
+                    if (Date.now() - lastPointerHandledAt < 400) {
                         ev.preventDefault();
                         ev.stopPropagation();
                         return;
@@ -3331,13 +3156,21 @@
         }
 
         function promptProDelete(id) {
-            const b = state.bookings.find(item => item.id === id);
-            if (!b) return;
-            openConfirmModal('Excluir Agendamento', `Deseja excluir o agendamento de ${b.clientName}?`, () => {
-                state.bookings = state.bookings.filter(item => item.id !== id);
+            const b = state.bookings.find(item => String(item.id) === String(id));
+            const targetName = b ? b.clientName : 'este agendamento';
+            openConfirmModal('Excluir Agendamento', `Deseja excluir o agendamento de ${targetName}?`, () => {
+                const idStr = String(id);
+                deletedBookingIds.add(idStr);
+                state.bookings = state.bookings.filter(item => String(item.id) !== idStr);
                 saveState();
+                removeBookingFromFirebase(idStr).then(() => {
+                    renderProBookings();
+                    renderClientAvailableSlots();
+                    showToast('Agendamento Excluído', `O registro de ${targetName} foi removido.`);
+                });
                 renderProBookings();
-                showToast('Excluído', 'Agendamento removido.');
+                renderClientAvailableSlots();
+                showToast('Agendamento Excluído', `O registro de ${targetName} foi removido.`);
             });
         }
 
