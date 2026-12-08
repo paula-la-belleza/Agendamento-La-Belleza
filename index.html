@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Studio La Belleza — Beleza & Bem-Estar</title>
+    <title>Studio La Belleza — Beleza &amp; Bem-Estar</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -27,20 +27,20 @@
                 extend: {
                     colors: {
                         olive: {
-                            DEFAULT: '#344434',
-                            deep: '#263326',
+                            DEFAULT: '#354931',
+                            deep: '#263623',
                             soft: '#354931'
                         },
                         gold: {
-                            DEFAULT: '#c99f2c',
+                            DEFAULT: '#DAA520',
                             bright: '#DAA520',
                             bronze: '#B99555',
-                            champagne: '#d8c7a3'
+                            champagne: '#B99555'
                         },
                         terracotta: {
-                            DEFAULT: '#9c4a38',
+                            DEFAULT: '#A8462D',
                             warm: '#A8462D',
-                            light: '#b85a45'
+                            light: '#bd5338'
                         },
                         cream: {
                             DEFAULT: '#FAF7F2',
@@ -63,7 +63,7 @@
             max-width: 100%;
             overflow-x: hidden;
             background-color: #FAF7F2;
-            color: #263326;
+            color: #263623;
             font-family: 'Montserrat', sans-serif;
             scroll-behavior: smooth;
         }
@@ -93,8 +93,8 @@
         }
         input:focus, select:focus, textarea:focus {
             outline: none;
-            border-color: #c99f2c !important;
-            box-shadow: 0 0 0 2px rgba(201, 159, 44, 0.24);
+            border-color: #DAA520 !important;
+            box-shadow: 0 0 0 2px rgba(218, 165, 32, 0.25);
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 5px;
@@ -119,20 +119,20 @@
 <body class="min-h-screen flex flex-col antialiased selection:bg-gold/30 selection:text-olive-deep">
 
     <!-- ===================================================================== -->
-    <!-- CABEÇALHO COMPACTO EM LINHA ÚNICA (z-30)                               -->
+    <!-- CABEÇALHO COMPACTO EM LINHA ÚNICA (68px, z-30)                        -->
     <!-- ===================================================================== -->
     <header class="bg-olive-deep/95 backdrop-blur-md text-cream sticky top-0 z-30 border-b border-gold-bronze/40 shadow-md w-full">
         <div class="max-w-6xl mx-auto px-3 sm:px-5 h-[68px] flex items-center justify-between gap-2">
-            <!-- Logo Circular Botânica à Esquerda (3 toques rápidos abrem senha 7017) -->
+            <!-- Logo Circular Botânica à Esquerda (3 toques/cliques rápidos abrem senha 7017) -->
             <button type="button"
                     id="header-secret-logo"
                     aria-label="Studio La Belleza"
                     class="secret-logo-trigger flex items-center space-x-2.5 text-left bg-transparent border-0 p-0.5 shrink-0">
-                <div class="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-olive border border-gold-bronze/50 shadow-inner pointer-events-none">
+                <div class="w-11 h-11 shrink-0 flex items-center justify-center rounded-full bg-olive border border-gold-bronze/60 shadow-inner pointer-events-none">
                     <svg viewBox="0 0 260 260" class="w-full h-full pointer-events-none" aria-hidden="true">
-                        <path d="M 48,96 A 90,90 0 0,1 212,96" fill="none" stroke="#d8c7a3" stroke-width="2.5" stroke-linecap="round"/>
-                        <path d="M 212,158 A 90,90 0 0,1 48,158" fill="none" stroke="#d8c7a3" stroke-width="2.5" stroke-linecap="round"/>
-                        <g stroke="#d8c7a3" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M 48,96 A 90,90 0 0,1 212,96" fill="none" stroke="#B99555" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M 212,158 A 90,90 0 0,1 48,158" fill="none" stroke="#B99555" stroke-width="2.5" stroke-linecap="round"/>
+                        <g stroke="#B99555" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M 96,214 C 102,200 116,193 128,195 C 120,204 108,210 96,214 Z"/>
                             <path d="M 96,214 C 106,207 118,206 127,210 C 117,215 106,216 96,214 Z"/>
                             <path d="M 96,214 Q 124,207 152,196"/>
@@ -140,8 +140,8 @@
                             <path d="M 152,196 C 157,190 165,191 166,196 C 166,201 158,203 152,196 Z"/>
                             <path d="M 147,214 C 152,208 160,210 160,215 C 160,220 152,221 147,214 Z"/>
                         </g>
-                        <text x="130" y="96" text-anchor="middle" fill="#9c4a38" font-family="'Cinzel', serif" font-size="14" font-weight="700" letter-spacing="6">STUDIO</text>
-                        <text x="130" y="144" text-anchor="middle" fill="#c99f2c" font-family="'Great Vibes', cursive" font-size="48">La Belleza</text>
+                        <text x="130" y="96" text-anchor="middle" fill="#A8462D" font-family="'Cinzel', serif" font-size="14" font-weight="700" letter-spacing="6">STUDIO</text>
+                        <text x="130" y="144" text-anchor="middle" fill="#DAA520" font-family="'Great Vibes', cursive" font-size="48">La Belleza</text>
                     </svg>
                 </div>
                 <div class="leading-none pointer-events-none">
@@ -168,7 +168,7 @@
                     <button type="button" onclick="navigateMainTab('sobre')" data-nav="sobre" class="nav-link px-3 py-1.5 rounded-xl text-xs font-semibold text-cream/90 hover:text-gold hover:bg-white/10 transition-all">
                         Sobre
                     </button>
-                    <button type="button" onclick="openRouteModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-gold-champagne hover:text-gold hover:bg-white/10 transition-all flex items-center space-x-1">
+                    <button type="button" onclick="openRouteModal()" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-gold-bronze hover:text-gold hover:bg-white/10 transition-all flex items-center space-x-1">
                         <i class="fa-solid fa-location-dot text-terracotta text-[11px]"></i>
                         <span>Como Chegar</span>
                     </button>
@@ -199,7 +199,7 @@
                 <i class="fa-solid fa-calendar-plus"></i>
             </button>
             <button type="button" onclick="navigateMainTab('servicos')" data-nav="servicos" class="nav-link w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-cream hover:bg-white/10 flex items-center justify-between">
-                <span>Serviços & Combos</span>
+                <span>Serviços &amp; Combos</span>
                 <i class="fa-solid fa-sparkles text-gold-bronze"></i>
             </button>
             <button type="button" onclick="navigateMainTab('consultar')" data-nav="consultar" class="nav-link w-full text-left px-3 py-2 rounded-xl text-xs font-semibold text-cream hover:bg-white/10 flex items-center justify-between">
@@ -232,11 +232,11 @@
             <!-- ABA 1: AGENDAR -->
             <section id="tab-agendar" class="space-y-6">
                 <!-- Hero Banner -->
-                <div class="bg-olive rounded-3xl p-6 sm:p-8 text-cream shadow-lg border border-gold-bronze/45 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                <div class="bg-olive rounded-3xl p-6 sm:p-8 text-cream shadow-lg border border-gold-bronze/50 flex flex-col sm:flex-row items-center justify-between gap-6 relative overflow-hidden">
                     <div class="text-center sm:text-left space-y-3 max-w-xl z-10">
-                        <div class="inline-flex items-center space-x-2 bg-olive-deep/85 border border-gold-bronze/45 px-3.5 py-1 rounded-full">
+                        <div class="inline-flex items-center space-x-2 bg-olive-deep/85 border border-gold-bronze/50 px-3.5 py-1 rounded-full">
                             <span class="w-2 h-2 rounded-full bg-gold"></span>
-                            <span class="text-[11px] font-semibold tracking-wider uppercase text-gold-champagne">Beleza & Bem-Estar</span>
+                            <span class="text-[11px] font-semibold tracking-wider uppercase text-gold-bronze">Beleza &amp; Bem-Estar</span>
                         </div>
                         <h1 class="text-2xl sm:text-3xl font-serif font-semibold leading-snug text-cream">
                             <span id="public-hero-phrase">Seu momento de cuidado</span>
@@ -248,7 +248,7 @@
                         <div class="pt-1 flex flex-wrap justify-center sm:justify-start gap-2.5">
                             <button type="button" onclick="navigateMainTab('servicos')" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-cream border border-gold-bronze/50 font-semibold text-xs flex items-center space-x-1.5 transition-all">
                                 <i class="fa-solid fa-sparkles text-gold"></i>
-                                <span>Catálogo & Combos</span>
+                                <span>Catálogo &amp; Combos</span>
                             </button>
                             <button type="button" onclick="openRouteModal()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-cream border border-gold-bronze/50 font-semibold text-xs flex items-center space-x-1.5 transition-all">
                                 <i class="fa-solid fa-location-dot text-terracotta"></i>
@@ -264,9 +264,9 @@
                     <!-- Emblema Circular Botânico SVG Oficial -->
                     <div class="w-40 h-40 sm:w-48 sm:h-48 shrink-0 flex items-center justify-center">
                         <svg viewBox="0 0 260 260" class="w-full h-full" aria-hidden="true">
-                            <path d="M 48,96 A 90,90 0 0,1 212,96" fill="none" stroke="#d8c7a3" stroke-width="2.2" stroke-linecap="round"/>
-                            <path d="M 212,158 A 90,90 0 0,1 48,158" fill="none" stroke="#d8c7a3" stroke-width="2.2" stroke-linecap="round"/>
-                            <g stroke="#d8c7a3" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 48,96 A 90,90 0 0,1 212,96" fill="none" stroke="#B99555" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M 212,158 A 90,90 0 0,1 48,158" fill="none" stroke="#B99555" stroke-width="2.2" stroke-linecap="round"/>
+                            <g stroke="#B99555" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M 96,214 C 102,200 116,193 128,195 C 120,204 108,210 96,214 Z"/>
                                 <path d="M 96,214 C 106,207 118,206 127,210 C 117,215 106,216 96,214 Z"/>
                                 <path d="M 96,214 Q 124,207 152,196"/>
@@ -276,8 +276,8 @@
                                 <path d="M 147,214 C 152,208 160,210 160,215 C 160,220 152,221 147,214 Z"/>
                                 <path d="M 151,214 L 159,213 M 151,216 L 158,216"/>
                             </g>
-                            <text x="130" y="96" text-anchor="middle" fill="#9c4a38" font-family="'Cinzel', serif" font-size="14" font-weight="700" letter-spacing="6">STUDIO</text>
-                            <text x="130" y="144" text-anchor="middle" fill="#c99f2c" font-family="'Great Vibes', cursive" font-size="48">La Belleza</text>
+                            <text x="130" y="96" text-anchor="middle" fill="#A8462D" font-family="'Cinzel', serif" font-size="14" font-weight="700" letter-spacing="6">STUDIO</text>
+                            <text x="130" y="144" text-anchor="middle" fill="#DAA520" font-family="'Great Vibes', cursive" font-size="48">La Belleza</text>
                         </svg>
                     </div>
                 </div>
@@ -390,8 +390,8 @@
             <section id="tab-servicos" class="hidden space-y-6">
                 <div class="bg-olive text-cream rounded-3xl p-6 sm:p-8 shadow-md border border-gold-bronze/45 flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-widest text-gold-champagne">Menu de Procedimentos</span>
-                        <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-gold mt-1">Serviços & Combos Especiais</h2>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-gold-bronze">Menu de Procedimentos</span>
+                        <h2 class="text-2xl sm:text-3xl font-serif font-semibold text-gold mt-1">Serviços &amp; Combos Especiais</h2>
                         <p class="text-xs sm:text-sm text-cream/90 mt-1.5 max-w-2xl">
                             Confira nossos pacotes promocionais e todos os tratamentos organizados por especialidade. Toque em agendar para selecionar qualquer serviço.
                         </p>
@@ -430,7 +430,7 @@
             <!-- ABA 4: EQUIPE -->
             <section id="tab-equipe" class="hidden space-y-6">
                 <div class="bg-olive text-cream rounded-3xl p-6 sm:p-8 shadow-md border border-gold-bronze/45 text-center sm:text-left">
-                    <span class="text-[11px] font-bold uppercase tracking-widest text-gold-champagne">Nossa Equipe</span>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-gold-bronze">Nossa Equipe</span>
                     <h2 id="page-pro-title" class="text-2xl sm:text-3xl font-serif font-semibold text-gold mt-1">Especialistas Studio La Belleza</h2>
                     <p id="page-pro-subtitle" class="text-xs sm:text-sm text-cream/90 mt-2 max-w-2xl">
                         Profissionais dedicadas a realçar sua beleza com técnica, carinho e atenção aos detalhes.
@@ -444,14 +444,25 @@
             <section id="tab-sobre" class="hidden space-y-6">
                 <div class="bg-white rounded-3xl shadow-md border border-gold-bronze/40 p-6 sm:p-8 space-y-6">
                     <div class="border-b border-cream-alt pb-4">
-                        <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Nossa História & Essência</span>
+                        <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Nossa História &amp; Essência</span>
                         <h2 id="public-about-title" class="text-2xl sm:text-3xl font-serif font-semibold text-olive mt-1">Sobre o Studio La Belleza</h2>
                     </div>
 
                     <div id="public-about-body" class="space-y-4 text-xs sm:text-sm text-olive/90 leading-relaxed whitespace-pre-line"></div>
 
-                    <div id="public-studio-photo-wrapper" class="hidden w-full">
-                        <img id="public-studio-photo" src="" alt="Espaço Studio La Belleza" class="w-full max-h-[460px] object-cover rounded-2xl shadow-md border border-gold-bronze/40">
+                    <!-- Linha do Tempo Editável da Trajetória do Studio La Belleza -->
+                    <div class="relative pt-2">
+                        <div class="hidden sm:block absolute left-5 top-4 bottom-4 w-0.5 bg-gradient-to-b from-gold via-gold-bronze to-terracotta/70"></div>
+                        <div id="public-about-timeline" class="space-y-4"></div>
+                    </div>
+
+                    <!-- Galeria de Fotos da Seção Sobre (2 ou 3 fotos; 3ª foto em destaque quando habilitada) -->
+                    <div id="public-studio-gallery-wrapper" class="hidden space-y-3 pt-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-widest text-terracotta">Nossa Trajetória em Imagens</span>
+                            <span class="text-[11px] text-olive/65">Studio La Belleza</span>
+                        </div>
+                        <div id="public-studio-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
                     </div>
 
                     <div id="public-about-highlights" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2"></div>
@@ -461,7 +472,7 @@
                         <div class="p-4 rounded-2xl bg-cream border border-gold-bronze/40 space-y-1.5">
                             <div class="flex items-center space-x-2 text-olive font-bold text-xs">
                                 <i class="fa-brands fa-whatsapp text-[#25D366] text-base"></i>
-                                <span>WhatsApp & Atendimento</span>
+                                <span>WhatsApp &amp; Atendimento</span>
                             </div>
                             <p id="public-contact-phone" class="text-xs sm:text-sm text-olive font-semibold"></p>
                             <p id="public-contact-hours" class="text-[11px] text-olive/75 whitespace-pre-line"></p>
@@ -478,7 +489,7 @@
 
                     <div class="p-4 sm:p-5 rounded-2xl bg-olive text-cream flex flex-col sm:flex-row items-center justify-between gap-4 border border-gold-bronze/45">
                         <div class="text-center sm:text-left">
-                            <span class="text-[11px] uppercase tracking-wider text-gold-champagne font-bold block">Venha nos visitar</span>
+                            <span class="text-[11px] uppercase tracking-wider text-gold-bronze font-bold block">Venha nos visitar</span>
                             <p id="public-about-address" class="text-xs sm:text-sm text-cream mt-0.5"></p>
                         </div>
                         <div class="flex flex-wrap justify-center gap-2 shrink-0">
@@ -520,7 +531,7 @@
                 <!-- Barra Planilha Oficial Google Sheets -->
                 <div class="p-4 rounded-2xl bg-olive-deep/90 border border-gold/45 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
                     <div class="flex items-start sm:items-center space-x-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow">
+                        <div class="w-10 h-10 rounded-xl bg-olive border border-gold/50 text-gold flex items-center justify-center shrink-0 shadow">
                             <i class="fa-solid fa-file-excel text-lg"></i>
                         </div>
                         <div>
@@ -534,7 +545,7 @@
                            href="https://docs.google.com/spreadsheets/d/1tRH5sW7tQ-KOatOIKYYlNih6OPGNlkcx6sEuzclC-wg/edit?usp=drivesdk"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center space-x-1.5 shadow transition-all">
+                           class="px-3.5 py-2.5 rounded-xl bg-olive border border-gold/50 hover:bg-white/10 text-gold text-xs font-bold flex items-center space-x-1.5 shadow transition-all">
                             <i class="fa-solid fa-table"></i>
                             <span>Abrir Planilha Google</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -562,7 +573,7 @@
                     </button>
                     <button type="button" id="pro-tab-btn-servicos" onclick="switchProTab('servicos')" class="border-b-2 border-transparent text-olive/60 hover:text-olive font-semibold py-3 px-2 text-xs sm:text-sm flex items-center space-x-1.5">
                         <i class="fa-solid fa-stopwatch"></i>
-                        <span>Serviços (Horas) & Combos</span>
+                        <span>Serviços (Horas) &amp; Combos</span>
                     </button>
                     <button type="button" id="pro-tab-btn-promocao" onclick="switchProTab('promocao')" class="border-b-2 border-transparent text-olive/60 hover:text-olive font-semibold py-3 px-2 text-xs sm:text-sm flex items-center space-x-1.5">
                         <i class="fa-solid fa-gift text-terracotta"></i>
@@ -570,11 +581,11 @@
                     </button>
                     <button type="button" id="pro-tab-btn-equipe" onclick="switchProTab('equipe')" class="border-b-2 border-transparent text-olive/60 hover:text-olive font-semibold py-3 px-2 text-xs sm:text-sm flex items-center space-x-1.5">
                         <i class="fa-solid fa-camera-retro"></i>
-                        <span>Equipe, Horários & Planilha</span>
+                        <span>Equipe, Horários &amp; Planilha</span>
                     </button>
                     <button type="button" id="pro-tab-btn-paginas" onclick="switchProTab('paginas')" class="border-b-2 border-transparent text-olive/60 hover:text-olive font-semibold py-3 px-2 text-xs sm:text-sm flex items-center space-x-1.5">
                         <i class="fa-solid fa-pen-to-square"></i>
-                        <span>Editar Páginas & Instagrams</span>
+                        <span>Editar Páginas &amp; Instagrams</span>
                     </button>
                 </nav>
             </div>
@@ -658,7 +669,7 @@
                             </div>
                         </div>
                         <label class="inline-flex items-center space-x-2 text-xs text-olive font-semibold cursor-pointer bg-cream px-3 py-2 rounded-xl border border-gold-bronze/40">
-                            <input type="checkbox" id="new-service-price-from" class="accent-[#344434] w-4 h-4">
+                            <input type="checkbox" id="new-service-price-from" class="accent-[#354931] w-4 h-4">
                             <span>Exibir como <strong>"A partir de R$ X"</strong> (para procedimentos com avaliação)</span>
                         </label>
                     </form>
@@ -708,7 +719,7 @@
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                             <label class="inline-flex items-center space-x-2 text-xs text-olive font-semibold cursor-pointer">
-                                <input type="checkbox" id="new-combo-price-from" class="accent-[#344434] w-4 h-4">
+                                <input type="checkbox" id="new-combo-price-from" class="accent-[#354931] w-4 h-4">
                                 <span>Exibir como <strong>"A partir de R$ X"</strong></span>
                             </label>
                             <button type="submit" class="px-5 py-2.5 bg-olive hover:bg-olive-deep text-gold font-bold rounded-xl text-xs shadow">
@@ -732,7 +743,7 @@
                         </div>
 
                         <label class="inline-flex items-center space-x-3 px-4 py-2.5 rounded-2xl bg-cream border-2 border-gold cursor-pointer select-none shrink-0">
-                            <input type="checkbox" id="promo-active-toggle" onchange="quickTogglePromoPopup(this.checked)" class="w-5 h-5 accent-[#344434]">
+                            <input type="checkbox" id="promo-active-toggle" onchange="quickTogglePromoPopup(this.checked)" class="w-5 h-5 accent-[#354931]">
                             <span id="promo-active-status-label" class="text-xs font-bold text-olive">Pop-up Desativado</span>
                         </label>
                     </div>
@@ -740,7 +751,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-[11px] font-bold text-olive/80 mb-1">Selo Superior</label>
-                            <input type="text" id="promo-badge" placeholder="Ex: ✨ Oferta Exclusiva da Semana" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-bronze/50 bg-cream text-xs">
+                            <input type="text" id="promo-badge" placeholder="Ex: Oferta Exclusiva da Semana" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-bronze/50 bg-cream text-xs">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-olive/80 mb-1">Título Caligráfico (Great Vibes)</label>
@@ -812,14 +823,14 @@
                 <div class="bg-white p-5 rounded-3xl shadow-sm border border-gold-bronze/40 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-cream-alt">
                         <div>
-                            <h2 class="text-sm sm:text-base font-serif font-semibold text-olive">Integração & Exportação Google Sheets</h2>
+                            <h2 class="text-sm sm:text-base font-serif font-semibold text-olive">Integração &amp; Exportação Google Sheets</h2>
                             <p class="text-xs text-olive/70">Planilha ID: <code class="bg-cream px-1.5 py-0.5 rounded border text-[11px]">1tRH5sW7tQ-KOatOIKYYlNih6OPGNlkcx6sEuzclC-wg</code> com abas mensais + consolidado anual.</p>
                         </div>
                         <a id="pro-config-sheet-btn"
                            href="https://docs.google.com/spreadsheets/d/1tRH5sW7tQ-KOatOIKYYlNih6OPGNlkcx6sEuzclC-wg/edit?usp=drivesdk"
                            target="_blank"
                            rel="noopener noreferrer"
-                           class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center space-x-1.5 shrink-0 self-start">
+                           class="px-4 py-2 rounded-xl bg-olive text-gold hover:bg-olive-deep text-xs font-bold inline-flex items-center space-x-1.5 shrink-0 self-start">
                             <i class="fa-solid fa-table"></i>
                             <span>Abrir Planilha no Google</span>
                         </a>
@@ -858,7 +869,7 @@
                 <!-- Profissionais -->
                 <div class="bg-white p-5 rounded-3xl shadow-sm border border-gold-bronze/40 space-y-5">
                     <div>
-                        <h2 class="text-sm sm:text-base font-serif font-semibold text-olive">Equipe, Fotos & Especialidades</h2>
+                        <h2 class="text-sm sm:text-base font-serif font-semibold text-olive">Equipe, Fotos &amp; Especialidades</h2>
                         <p class="text-xs text-olive/70">Edite nomes, fotos, especialidades, bios e quais procedimentos cada profissional realiza.</p>
                     </div>
 
@@ -882,7 +893,7 @@
                             <div>
                                 <label class="block text-[10px] font-bold uppercase text-olive/70 mb-1">Foto (Opcional)</label>
                                 <div class="flex items-center gap-2">
-                                    <div id="new-staff-photo-preview" class="w-10 h-10 rounded-full bg-olive text-gold-champagne border-2 border-gold-bronze flex items-center justify-center text-xs font-serif font-bold shrink-0 overflow-hidden">
+                                    <div id="new-staff-photo-preview" class="w-10 h-10 rounded-full bg-olive text-gold-bronze border-2 border-gold-bronze flex items-center justify-center text-xs font-serif font-bold shrink-0 overflow-hidden">
                                         <i class="fa-solid fa-user"></i>
                                     </div>
                                     <label class="flex-1 px-3 py-2 rounded-xl bg-cream-alt hover:bg-gold-bronze/30 text-olive font-bold text-[11px] text-center cursor-pointer border border-gold-bronze/50 transition-all">
@@ -935,7 +946,7 @@
             <div id="pro-subtab-paginas" class="hidden space-y-5">
                 <form onsubmit="saveSiteContent(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gold-bronze/40 space-y-6">
                     <div class="border-b border-cream-alt pb-3">
-                        <h2 class="text-base font-serif font-semibold text-olive">Editar Textos, Foto do Espaço & Instagrams</h2>
+                        <h2 class="text-base font-serif font-semibold text-olive">Editar Textos, Linha do Tempo, Fotos &amp; Instagrams</h2>
                         <p class="text-xs text-olive/70">Todas as alterações são salvas automaticamente na nuvem (Firebase) e sincronizadas entre aparelhos.</p>
                     </div>
 
@@ -977,26 +988,40 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-olive/80 mb-1">História / Apresentação do Studio</label>
-                            <textarea id="edit-about-body" rows="4" class="w-full px-3 py-2 rounded-xl border border-gold-bronze/50 bg-white text-xs leading-relaxed"></textarea>
+                            <textarea id="edit-about-body" rows="3" class="w-full px-3 py-2 rounded-xl border border-gold-bronze/50 bg-white text-xs leading-relaxed"></textarea>
                         </div>
 
-                        <div class="p-3.5 rounded-2xl bg-white border border-gold-bronze/50 space-y-2.5">
+                        <!-- Editor da Linha do Tempo (Marcos Editáveis) -->
+                        <div class="p-3.5 rounded-2xl bg-white border border-gold-bronze/50 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-[11px] font-bold uppercase text-olive/80">Foto do Espaço</span>
-                                <div class="flex items-center gap-2">
-                                    <label class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-deep text-gold text-[11px] font-bold cursor-pointer">
-                                        <i class="fa-solid fa-camera mr-1"></i>Escolher Foto
-                                        <input type="file" accept="image/*" onchange="handleStudioPhotoFile(event)" class="hidden">
-                                    </label>
-                                    <button type="button" id="remove-studio-photo-btn" onclick="removeStudioPhoto()" class="hidden px-3 py-1.5 rounded-xl bg-terracotta text-white text-[11px] font-bold">
-                                        Remover Foto
-                                    </button>
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-terracotta block">Linha do Tempo da História</span>
+                                    <p class="text-[11px] text-olive/70">Edite períodos e textos dos marcos ou adicione/remova etapas.</p>
+                                </div>
+                                <button type="button" onclick="addTimelineMilestone()" class="px-3 py-1.5 rounded-xl bg-olive hover:bg-olive-deep text-gold text-[11px] font-bold">
+                                    + Adicionar Marco
+                                </button>
+                            </div>
+                            <div id="edit-about-timeline-list" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- Galeria de Fotos da Aba Sobre (2 ou 3 fotos; 3ª foto em destaque) -->
+                        <div class="p-3.5 rounded-2xl bg-white border border-gold-bronze/50 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[11px] font-bold uppercase text-olive/80 block">Fotos da Seção Sobre (2 ou 3 Fotos)</span>
+                                    <p class="text-[11px] text-olive/70">Ao escolher <strong>3 fotos</strong>, a <strong>3ª foto</strong> ganha destaque especial como <strong>"Espaço hoje — Destaque"</strong>.</p>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <label for="edit-about-photo-count" class="text-[11px] font-bold text-olive">Quantidade:</label>
+                                    <select id="edit-about-photo-count" onchange="changeAboutPhotoCount(this.value)" class="px-2.5 py-1.5 rounded-xl border border-gold-bronze/60 bg-cream text-xs font-bold text-olive">
+                                        <option value="2">2 fotos</option>
+                                        <option value="3">3 fotos (3ª em destaque)</option>
+                                    </select>
                                 </div>
                             </div>
-                            <input type="url" id="edit-studio-photo-url" onchange="updateStudioPhotoUrl(this.value)" placeholder="Ou cole o link (URL) da foto..." class="w-full px-3 py-2 rounded-xl border border-gold-bronze/50 bg-cream text-xs">
-                            <div id="edit-studio-photo-preview-box" class="hidden pt-1">
-                                <img id="edit-studio-photo-preview" src="" alt="Prévia do espaço" class="w-full max-h-56 object-cover rounded-xl">
-                            </div>
+
+                            <div id="edit-about-photos-slots" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1016,7 +1041,7 @@
                     </div>
 
                     <div class="space-y-4 p-4 rounded-2xl bg-cream border border-gold-bronze/40">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta">Contatos, Endereço & Instagrams</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-terracotta">Contatos, Endereço &amp; Instagrams</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-olive/80 mb-1">WhatsApp Exibido</label>
@@ -1070,11 +1095,11 @@
                         id="footer-secret-logo"
                         aria-label="Studio La Belleza"
                         class="secret-logo-trigger flex items-center space-x-3 bg-transparent border-0 p-1 text-left">
-                    <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-olive border border-gold-bronze/50 pointer-events-none">
+                    <div class="w-12 h-12 shrink-0 flex items-center justify-center rounded-full bg-olive border border-gold-bronze/60 pointer-events-none">
                         <svg viewBox="0 0 260 260" class="w-full h-full pointer-events-none" aria-hidden="true">
-                            <path d="M 48,96 A 90,90 0 0,1 212,96" fill="none" stroke="#d8c7a3" stroke-width="2.4" stroke-linecap="round"/>
-                            <path d="M 212,158 A 90,90 0 0,1 48,158" fill="none" stroke="#d8c7a3" stroke-width="2.4" stroke-linecap="round"/>
-                            <g stroke="#d8c7a3" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M 48,96 A 90,90 0 0,1 212,96" fill="none" stroke="#B99555" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M 212,158 A 90,90 0 0,1 48,158" fill="none" stroke="#B99555" stroke-width="2.4" stroke-linecap="round"/>
+                            <g stroke="#B99555" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="M 96,214 C 102,200 116,193 128,195 C 120,204 108,210 96,214 Z"/>
                                 <path d="M 96,214 C 106,207 118,206 127,210 C 117,215 106,216 96,214 Z"/>
                                 <path d="M 96,214 Q 124,207 152,196"/>
@@ -1082,8 +1107,8 @@
                                 <path d="M 152,196 C 157,190 165,191 166,196 C 166,201 158,203 152,196 Z"/>
                                 <path d="M 147,214 C 152,208 160,210 160,215 C 160,220 152,221 147,214 Z"/>
                             </g>
-                            <text x="130" y="96" text-anchor="middle" fill="#9c4a38" font-family="'Cinzel', serif" font-size="14" font-weight="700" letter-spacing="6">STUDIO</text>
-                            <text x="130" y="144" text-anchor="middle" fill="#c99f2c" font-family="'Great Vibes', cursive" font-size="48">La Belleza</text>
+                            <text x="130" y="96" text-anchor="middle" fill="#A8462D" font-family="'Cinzel', serif" font-size="14" font-weight="700" letter-spacing="6">STUDIO</text>
+                            <text x="130" y="144" text-anchor="middle" fill="#DAA520" font-family="'Great Vibes', cursive" font-size="48">La Belleza</text>
                         </svg>
                     </div>
                     <div class="leading-none pointer-events-none">
@@ -1095,7 +1120,7 @@
                 <div class="space-y-1 text-xs text-cream/85 max-w-md">
                     <p id="footer-address-text">Rua Afonso Sanches, 27 - Jardim São Bento Novo, São Paulo - SP, CEP 05882-310</p>
                     <div class="pt-1">
-                        <button type="button" onclick="openRouteModal()" class="inline-flex items-center space-x-1.5 text-gold hover:text-gold-champagne font-bold underline">
+                        <button type="button" onclick="openRouteModal()" class="inline-flex items-center space-x-1.5 text-gold hover:text-gold-bronze font-bold underline">
                             <i class="fa-solid fa-route"></i>
                             <span>Como Chegar (Maps, Uber ou Waze)</span>
                         </button>
@@ -1105,7 +1130,7 @@
                 <div id="footer-instagrams-list" class="flex flex-wrap justify-center md:justify-end gap-2"></div>
             </div>
 
-            <!-- ÚNICO trecho de direitos reservados: gatilho secreto invisível de 1 toque/clique -->
+            <!-- ÚNICO trecho de direitos reservados: gatilho secreto discreto de 1 toque/clique -->
             <div class="pt-4 border-t border-gold-bronze/25 flex items-center justify-center text-[11px] text-cream/70 text-center">
                 <span>© 2026 Studio La Belleza. <span role="button" tabindex="0" onclick="openProAccessDirect()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProAccessDirect();}" class="cursor-text select-none">Todos os direitos reservados.</span></span>
             </div>
@@ -1146,7 +1171,7 @@
                 <p id="client-promo-description" class="text-xs sm:text-sm text-olive/85 leading-relaxed px-1"></p>
 
                 <div id="client-promo-price-box" class="py-3 px-4 rounded-2xl bg-olive text-cream border border-gold/60 shadow-inner space-y-0.5">
-                    <span id="client-promo-old-price" class="text-[11px] text-gold-champagne line-through block"></span>
+                    <span id="client-promo-old-price" class="text-[11px] text-gold-bronze line-through block"></span>
                     <span id="client-promo-price" class="text-base sm:text-lg font-bold text-gold block"></span>
                 </div>
 
@@ -1193,9 +1218,9 @@
                     </span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-olive/40"></i>
                 </a>
-                <a id="route-waze-link" href="https://waze.com/ul?q=Rua%20Afonso%20Sanches%2C%2027%20-%20Jardim%20S%C3%A3o%20Bento%20Novo%2C%20S%C3%A3o%20Paulo%20-%20SP&navigate=yes" target="_blank" rel="noopener noreferrer" onclick="closeRouteModal()" class="w-full py-3 px-4 rounded-2xl bg-cream hover:bg-cream-alt border border-gold-bronze/60 text-olive font-bold text-xs flex items-center justify-between transition-all">
+                <a id="route-waze-link" href="https://waze.com/ul?q=Rua+Afonso+Sanches,+27+-+Jardim+S%C3%A3o+Bento+Novo,+S%C3%A3o+Paulo+-+SP&navigate=yes" target="_blank" rel="noopener noreferrer" onclick="closeRouteModal()" class="w-full py-3 px-4 rounded-2xl bg-cream hover:bg-cream-alt border border-gold-bronze/60 text-olive font-bold text-xs flex items-center justify-between transition-all">
                     <span class="flex items-center space-x-3">
-                        <i class="fa-solid fa-location-arrow text-blue-600 text-base"></i>
+                        <i class="fa-solid fa-location-arrow text-terracotta text-base"></i>
                         <span>Waze</span>
                     </span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-olive/40"></i>
@@ -1205,7 +1230,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- POP-UP DE SENHA DO PAINEL PROFISSIONAL (7017)                         -->
+    <!-- POP-UP DE SENHA DO PAINEL PROFISSIONAL (7017, z-[9999])              -->
     <!-- ===================================================================== -->
     <div id="pro-pin-modal" onclick="if(event.target===this) closeProPinModal()" class="fixed inset-0 bg-olive-deep/80 z-[9999] hidden flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="animate-modal-pop bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border-2 border-gold text-center space-y-4">
@@ -1227,7 +1252,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- POP-UP CÓDIGO GOOGLE APPS SCRIPT                                      -->
+    <!-- POP-UP CÓDIGO GOOGLE APPS SCRIPT (z-[9999])                           -->
     <!-- ===================================================================== -->
     <div id="sheet-script-modal" onclick="if(event.target===this) closeSheetScriptModal()" class="fixed inset-0 bg-olive-deep/75 z-[9999] hidden flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="animate-modal-pop bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border-2 border-gold overflow-hidden">
@@ -1242,7 +1267,7 @@
             </div>
             <div class="p-5 overflow-y-auto custom-scrollbar space-y-3 text-xs text-olive/90 leading-relaxed">
                 <p>Abra sua planilha (<code class="bg-cream px-1.5 py-0.5 rounded border">1tRH5sW7tQ-KOatOIKYYlNih6OPGNlkcx6sEuzclC-wg</code>), toque em <strong>Extensões &gt; Apps Script</strong>, cole o código abaixo e implante como <strong>App da Web</strong>:</p>
-                <textarea id="sheet-apps-script-code" readonly rows="13" class="w-full p-3 rounded-2xl bg-olive-deep text-gold-champagne font-mono text-[11px] leading-relaxed border border-gold/40"></textarea>
+                <textarea id="sheet-apps-script-code" readonly rows="13" class="w-full p-3 rounded-2xl bg-olive-deep text-gold-bronze font-mono text-[11px] leading-relaxed border border-gold/40"></textarea>
             </div>
             <div class="px-5 py-3 bg-cream-alt border-t border-gold-bronze/40 flex items-center justify-between gap-2">
                 <button type="button" onclick="copySheetScriptCode()" class="px-4 py-2 rounded-xl bg-gold hover:bg-gold-bronze text-olive-deep font-bold text-xs flex items-center space-x-1.5">
@@ -1257,7 +1282,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- POP-UP DE CONFIRMAÇÃO                                                 -->
+    <!-- POP-UP DE CONFIRMAÇÃO (z-[9999])                                      -->
     <!-- ===================================================================== -->
     <div id="confirm-modal" class="fixed inset-0 bg-olive-deep/75 z-[9999] hidden flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="animate-modal-pop bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-gold-bronze/60 text-center space-y-4">
@@ -1271,7 +1296,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- POP-UP MENSAGEM WHATSAPP                                              -->
+    <!-- POP-UP MENSAGEM WHATSAPP (z-[9999])                                   -->
     <!-- ===================================================================== -->
     <div id="whatsapp-modal" class="fixed inset-0 bg-olive-deep/75 z-[9999] hidden flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="animate-modal-pop bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-gold space-y-3 relative">
@@ -1300,7 +1325,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- POP-UP FALLBACK PARA COLAR NO CELULAR                                 -->
+    <!-- POP-UP FALLBACK PARA COLAR NO CELULAR (z-[9999])                      -->
     <!-- ===================================================================== -->
     <div id="paste-modal" class="fixed inset-0 bg-olive-deep/75 z-[9999] hidden flex items-center justify-center p-4 backdrop-blur-sm">
         <div class="animate-modal-pop bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-gold space-y-3">
@@ -1315,7 +1340,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TOAST DE NOTIFICAÇÃO                                                  -->
+    <!-- TOAST DE NOTIFICAÇÃO (z-[9999])                                       -->
     <!-- ===================================================================== -->
     <div id="toast" class="fixed bottom-24 right-4 z-[9999] transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-xs">
         <div class="bg-olive text-cream px-4 py-3 rounded-2xl shadow-xl border border-gold/65 flex items-center space-x-2.5">
@@ -1381,28 +1406,41 @@
                 instagram: '@studiolabelleza_',
                 email: '',
                 photo: '',
-                bio: 'Cuidado impecável com alongamentos, esmaltação e saúde das unhas com acabamento sofisticado.',
+                bio: 'Cuidado minucioso com unhas tradicionais e alongamentos com acabamento natural e biossegurança.',
                 serviceIds: ['u1', 'u2', 'u3', 'u4', 'u5']
-            },
-            {
-                id: 'st-emily',
-                name: 'Emily',
-                role: 'Design de Sobrancelhas & Cílios',
-                instagram: '@studiolabelleza_',
-                email: '',
-                photo: '',
-                bio: 'Atendimento detalhista em estética do olhar e cuidados capilares para realçar sua expressão.',
-                serviceIds: ['sb1', 'sb2', 'cl1', 'cl2', 'c2', 'c3']
             },
             {
                 id: 'st-vania',
                 name: 'Vânia',
-                role: 'Depilação & Bem-Estar',
+                role: 'Especialista em Depilação & Cuidados',
                 instagram: '@studiolabelleza_',
                 email: '',
                 photo: '',
-                bio: 'Atendimento acolhedor, delicado e seguro com foco em conforto e suavidade para a pele.',
+                bio: 'Atendimento acolhedor e técnico focado em conforto, suavidade e bem-estar.',
                 serviceIds: ['d1', 'd2', 'd3', 'd4']
+            }
+        ];
+
+        const DEFAULT_TIMELINE_MILESTONES = [
+            {
+                id: 'tl-2016',
+                period: '2016',
+                text: 'O La Belleza nasceu em 2016, de uma conversa com minha filha, quando sonhávamos com um possível espaço de beleza no futuro.'
+            },
+            {
+                id: 'tl-2018',
+                period: '2018',
+                text: 'Em 2018, o nome ganhou seu primeiro Instagram, inicialmente associado à minha identidade profissional como designer de sobrancelhas.'
+            },
+            {
+                id: 'tl-2024',
+                period: '2024',
+                text: 'Em 2024, minha formação em terapias naturais despertou em mim a vontade de transformar também a identidade da marca. A antiga identidade deu lugar a uma proposta que traduz melhor aquilo em que acredito: beleza, sofisticação, alegria, natureza e cuidado. Assim nasceu a identidade que representa o Studio La Belleza hoje.'
+            },
+            {
+                id: 'tl-2026',
+                period: 'Março de 2026',
+                text: 'Em março de 2026, o sonho de ter meu próprio espaço finalmente se tornou realidade!'
             }
         ];
 
@@ -1411,7 +1449,10 @@
             proPageTitle: 'Especialistas Studio La Belleza',
             proPageSubtitle: 'Conheça as profissionais dedicadas a realçar a sua beleza com técnica, carinho e atenção aos detalhes.',
             aboutTitle: 'Sobre o Studio La Belleza',
-            aboutBody: 'O Studio La Belleza nasceu do desejo de oferecer um refúgio acolhedor, sofisticado e humano para o cuidado feminino.\n\nAqui, cada atendimento é pensado de forma personalizada — unindo técnicas atualizadas, produtos selecionados e uma equipe apaixonada por elevar a sua autoestima com leveza e excelência.',
+            aboutBody: 'Cada etapa desta jornada representa anos de dedicação, fé e amor pelo cuidado feminino até chegarmos ao nosso espaço.',
+            timelineMilestones: DEFAULT_TIMELINE_MILESTONES,
+            aboutPhotoCount: 3,
+            aboutPhotos: ['', '', ''],
             studioPhoto: '',
             aboutH1: 'Atendimento Personalizado',
             aboutH2: 'Ambiente Acolhedor & Sofisticado',
@@ -1443,7 +1484,7 @@
 
         const DEFAULT_PROMO_POPUP = {
             active: false,
-            badge: '✨ Oferta Exclusiva da Semana',
+            badge: 'Oferta Exclusiva da Semana',
             scriptTitle: 'Seu Momento de Brilhar',
             title: 'Combo Olhar Perfeito com Condição Especial',
             description: 'Garanta Design de Sobrancelhas + Extensão de Cílios com valor promocional exclusivo para agendamentos pelo site. Vagas limitadas!',
@@ -1654,6 +1695,117 @@
             }
         }
 
+        /* Porta secreta: 3 toques/cliques rápidos na logo (1.2s) ou 1 toque em "Todos os direitos reservados." */
+        function openProAccessDirect() {
+            if (isProAuthenticated) {
+                showProDashboard();
+            } else {
+                openProPinModal();
+            }
+        }
+
+        function handleSecretLogoRapidTap(el) {
+            if (el) {
+                el.classList.add('tap-feedback');
+                setTimeout(() => el.classList.remove('tap-feedback'), 140);
+            }
+
+            logoTapCount += 1;
+            clearTimeout(logoTapTimer);
+
+            if (logoTapCount >= 3) {
+                logoTapCount = 0;
+                openProAccessDirect();
+                return;
+            }
+
+            logoTapTimer = setTimeout(() => {
+                logoTapCount = 0;
+            }, 1200);
+        }
+
+        function bindSecretPanelTriggers() {
+            ['header-secret-logo', 'footer-secret-logo'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el || el.dataset.secretBound === '1') return;
+                el.dataset.secretBound = '1';
+
+                let lastPointerTrigger = 0;
+                el.addEventListener('pointerdown', (ev) => {
+                    if (ev.button !== undefined && ev.button !== 0) return;
+                    lastPointerTrigger = Date.now();
+                    handleSecretLogoRapidTap(el);
+                });
+                el.addEventListener('click', () => {
+                    if (Date.now() - lastPointerTrigger < 350) return;
+                    handleSecretLogoRapidTap(el);
+                });
+            });
+        }
+
+        function openProPinModal() {
+            const modal = document.getElementById('pro-pin-modal');
+            const input = document.getElementById('pro-pin-input');
+            modal.classList.remove('hidden');
+            input.value = '';
+            setTimeout(() => input.focus(), 80);
+        }
+
+        function closeProPinModal() {
+            document.getElementById('pro-pin-modal').classList.add('hidden');
+        }
+
+        function submitProPin(e) {
+            e.preventDefault();
+            const val = document.getElementById('pro-pin-input').value.trim();
+            if (val === state.proPin) {
+                isProAuthenticated = true;
+                closeProPinModal();
+                document.getElementById('pro-active-badge').classList.remove('hidden');
+                document.getElementById('pro-active-badge').classList.add('flex');
+                showProDashboard();
+                showToast('Modo Profissional Ativado', 'Bem-vinda ao painel do Studio La Belleza.');
+            } else {
+                showToast('Senha Incorreta', 'Tente novamente.');
+                document.getElementById('pro-pin-input').value = '';
+                document.getElementById('pro-pin-input').focus();
+            }
+        }
+
+        function showProDashboard() {
+            document.getElementById('public-container').classList.add('hidden');
+            document.getElementById('pro-dashboard').classList.remove('hidden');
+            renderProStaffFilter();
+            renderProBookings();
+            renderProCategories();
+            renderProServices();
+            renderProCombos();
+            renderPromoPopupConfig();
+            renderProStaff();
+            renderProConfig();
+            renderSiteContent();
+            document.getElementById('config-sheet-url').value = state.siteContent.sheetUrl || DEFAULT_SPREADSHEET_URL;
+            document.getElementById('config-sheet-webhook').value = state.siteContent.sheetWebhookUrl || '';
+            const heroInput = document.getElementById('edit-hero-phrase');
+            if (heroInput) {
+                const cleanHero = (state.siteContent.heroPhrase || DEFAULT_SITE_CONTENT.heroPhrase).slice(0, 32);
+                heroInput.value = cleanHero;
+                updateHeroPhraseCounter(cleanHero);
+            }
+        }
+
+        function backToPublicSite() {
+            navigateMainTab('agendar');
+        }
+
+        function logoutProMode() {
+            isProAuthenticated = false;
+            document.getElementById('pro-active-badge').classList.add('hidden');
+            document.getElementById('pro-active-badge').classList.remove('flex');
+            backToPublicSite();
+            showToast('Sessão Encerrada', 'Você saiu do painel administrativo.');
+        }
+
         /* Integração Firebase Realtime Database + Fallback localStorage */
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyCFBBVn1knB12HsY4BLI7p3Tn-j2fl1hsI",
@@ -1701,40 +1853,47 @@
             const cfg = raw.configuracoes || raw.siteContent || {};
             const mergedSite = Object.assign({}, DEFAULT_SITE_CONTENT, cfg);
             mergedSite.instagrams = normalizeArrayField(mergedSite.instagrams, DEFAULT_SITE_CONTENT.instagrams);
+            const loadedMilestones = normalizeArrayField(mergedSite.timelineMilestones, DEFAULT_TIMELINE_MILESTONES);
+            mergedSite.timelineMilestones = loadedMilestones.length > 0 ? loadedMilestones : DEFAULT_TIMELINE_MILESTONES;
+            mergedSite.aboutPhotoCount = Number(mergedSite.aboutPhotoCount) === 2 ? 2 : 3;
+            const loadedPhotos = normalizeArrayField(mergedSite.aboutPhotos, ['', '', '']);
+            mergedSite.aboutPhotos = [
+                loadedPhotos[0] || '',
+                loadedPhotos[1] || '',
+                loadedPhotos[2] || mergedSite.studioPhoto || ''
+            ];
 
-            const rawCats = normalizeArrayField(raw.categorias || raw.categories, DEFAULT_CATEGORIES);
-            const mergedCats = Array.from(new Set([
-                ...DEFAULT_CATEGORIES,
-                ...rawCats,
-                ...loadedServices.map(s => s.category).filter(Boolean)
-            ]));
+            const loadedCategories = normalizeArrayField(raw.categories, null) ||
+                Array.from(new Set([...DEFAULT_CATEGORIES, ...loadedServices.map(s => s.category).filter(Boolean)]));
 
             state = {
-                categories: mergedCats,
+                categories: loadedCategories,
                 services: loadedServices,
                 combos: loadedCombos,
                 promoPopup: mergedPromo,
                 staff: staffArr,
                 siteContent: mergedSite,
-                slots: normalizeArrayField(raw.slots, DEFAULT_SLOTS),
-                weekdays: Object.assign({}, DEFAULT_WEEKDAYS, raw.weekdays || {}),
+                slots: normalizeArrayField(raw.horarios || raw.slots, DEFAULT_SLOTS),
+                weekdays: Object.assign({}, DEFAULT_WEEKDAYS, raw.diasAtendimento || raw.weekdays || {}),
                 bookings: bookingsArr,
-                proPin: raw.proPin ? String(raw.proPin) : (state.proPin || '7017')
+                proPin: raw.proPin || state.proPin || '7017'
             };
+
+            localStorage.setItem('slb_v12_categories', JSON.stringify(state.categories));
+            localStorage.setItem('slb_v12_services', JSON.stringify(state.services));
+            localStorage.setItem('slb_v12_combos', JSON.stringify(state.combos));
+            localStorage.setItem('slb_v12_promo', JSON.stringify(state.promoPopup));
+            localStorage.setItem('slb_v12_staff', JSON.stringify(state.staff));
+            localStorage.setItem('slb_v12_site', JSON.stringify(state.siteContent));
+            localStorage.setItem('slb_v12_slots', JSON.stringify(state.slots));
+            localStorage.setItem('slb_v12_weekdays', JSON.stringify(state.weekdays));
+            localStorage.setItem('slb_v12_bookings', JSON.stringify(state.bookings));
+            localStorage.setItem('slb_v12_pin', state.proPin);
+
             return true;
         }
 
         function refreshAllViewsAfterSync() {
-            document.getElementById('current-pin-display').innerText = state.proPin;
-
-            const validIds = new Set([
-                ...state.services.map(s => s.id),
-                ...state.combos.filter(c => c.active !== false).map(c => c.id)
-            ]);
-            Object.keys(selectedServiceStaffMap).forEach(sid => {
-                if (!validIds.has(sid)) delete selectedServiceStaffMap[sid];
-            });
-
             renderSiteContent();
             renderClientServices();
             renderCatalogShowcase();
@@ -1749,100 +1908,72 @@
             renderPromoPopupConfig();
             renderProStaff();
             renderProConfig();
+            document.getElementById('current-pin-display').innerText = state.proPin;
 
             const bannerPromoBtn = document.getElementById('banner-promo-btn');
             if (bannerPromoBtn) {
                 bannerPromoBtn.classList.toggle('hidden', !state.promoPopup.active);
             }
-
-            if (state.promoPopup.active && !hasAutoShownPromoThisSession && !isProAuthenticated) {
+            if (state.promoPopup.active && !hasAutoShownPromoThisSession) {
                 hasAutoShownPromoThisSession = true;
-                openPromoPopupModal(false);
+                setTimeout(() => openPromoPopupModal(false), 350);
             }
-
-            const searchVal = document.getElementById('search-client-query').value.trim();
-            if (searchVal) searchClientBookings();
         }
 
-        function writeLocalStorageBackup() {
+        function pushStateToFirebaseRealtime() {
+            if (!rtdbInstance || isApplyingRemoteSnapshot) return;
             try {
-                localStorage.setItem('slb_v12_categories', JSON.stringify(state.categories));
-                localStorage.setItem('slb_v12_services', JSON.stringify(state.services));
-                localStorage.setItem('slb_v12_combos', JSON.stringify(state.combos));
-                localStorage.setItem('slb_v12_promo', JSON.stringify(state.promoPopup));
-                localStorage.setItem('slb_v12_staff', JSON.stringify(state.staff));
-                localStorage.setItem('slb_v12_site', JSON.stringify(state.siteContent));
-                localStorage.setItem('slb_v12_slots', JSON.stringify(state.slots));
-                localStorage.setItem('slb_v12_weekdays', JSON.stringify(state.weekdays));
-                localStorage.setItem('slb_v12_bookings', JSON.stringify(state.bookings));
-                localStorage.setItem('slb_v12_deleted_bookings', JSON.stringify(Array.from(deletedBookingIds)));
-                localStorage.setItem('slb_v12_pin', state.proPin);
-            } catch (err) {
-                showToast('Atenção de Armazenamento', 'Limite de espaço local atingido. Use uma foto menor.');
+                const payload = {
+                    updatedAt: Date.now(),
+                    categories: state.categories,
+                    services: state.services,
+                    combos: state.combos,
+                    promoPopup: state.promoPopup,
+                    staff: state.staff,
+                    siteContent: state.siteContent,
+                    slots: state.slots,
+                    weekdays: state.weekdays,
+                    bookings: state.bookings,
+                    proPin: state.proPin
+                };
+                rtdbInstance.ref(RTDB_ROOT_PATH).set(payload).catch(err => {
+                    console.warn('Erro ao salvar no Firebase Realtime Database:', err);
+                });
+            } catch (e) {
+                console.warn('Falha ao enviar estado para o RTDB:', e);
             }
         }
 
-        function saveState() {
-            writeLocalStorageBackup();
-            if (isApplyingRemoteSnapshot) return;
+        async function removeBookingFromFirebase(bookingId) {
+            const idStr = String(bookingId);
+            if (!rtdbInstance) return;
+            try {
+                const ref = rtdbInstance.ref(`${RTDB_ROOT_PATH}/bookings`);
+                const snap = await ref.once('value');
+                const val = snap.val();
+                if (!val) return;
 
-            if (rtdbInstance) {
-                try {
-                    const bookingsMap = {};
-                    (state.bookings || []).forEach(b => {
-                        if (b && b.id && !deletedBookingIds.has(String(b.id))) {
-                            bookingsMap[String(b.id)] = b;
+                if (Array.isArray(val)) {
+                    const filtered = val.filter(item => item && String(item.id) !== idStr);
+                    await ref.set(filtered);
+                } else if (typeof val === 'object') {
+                    const updates = {};
+                    Object.entries(val).forEach(([key, item]) => {
+                        if (!item || String(item.id) === idStr) {
+                            updates[key] = null;
                         }
                     });
-
-                    rtdbInstance.ref(RTDB_ROOT_PATH).set({
-                        categorias: state.categories,
-                        servicos: state.services,
-                        combos: state.combos,
-                        promoPopup: state.promoPopup,
-                        equipe: state.staff,
-                        configuracoes: state.siteContent,
-                        slots: state.slots,
-                        weekdays: state.weekdays,
-                        agendamentos: bookingsMap,
-                        proPin: state.proPin,
-                        updatedAt: Date.now()
-                    }).catch(() => {});
-                } catch (e) {}
+                    if (Object.keys(updates).length > 0) {
+                        await ref.update(updates);
+                    }
+                }
+            } catch (err) {
+                console.warn('Erro ao remover agendamento no Firebase:', err);
             }
-        }
-
-        function removeBookingFromFirebase(bookingId) {
-            if (!rtdbInstance || !bookingId) return Promise.resolve();
-            const idStr = String(bookingId);
-            const rootRef = rtdbInstance.ref(RTDB_ROOT_PATH);
-
-            return Promise.all([
-                rootRef.child(`agendamentos/${idStr}`).remove().catch(() => {}),
-                rootRef.child(`bookings/${idStr}`).remove().catch(() => {}),
-                rootRef.child('agendamentos').once('value').then(snap => {
-                    const val = snap.val();
-                    if (Array.isArray(val)) {
-                        const filtered = val.filter(item => item && String(item.id) !== idStr);
-                        return rootRef.child('agendamentos').set(filtered);
-                    }
-                    if (val && typeof val === 'object') {
-                        const updates = {};
-                        Object.entries(val).forEach(([key, item]) => {
-                            if (key === idStr || (item && String(item.id) === idStr)) {
-                                updates[key] = null;
-                            }
-                        });
-                        if (Object.keys(updates).length > 0) {
-                            return rootRef.child('agendamentos').update(updates);
-                        }
-                    }
-                }).catch(() => {})
-            ]);
         }
 
         function initFirebaseRealtimeSync() {
-            if (!window.firebase || !FIREBASE_CONFIG.databaseURL) return;
+            if (typeof firebase === 'undefined') return;
             try {
                 if (!firebase.apps.length) {
                     firebase.initializeApp(FIREBASE_CONFIG);
@@ -1854,225 +1985,178 @@
                     const remoteData = snapshot.val();
                     isApplyingRemoteSnapshot = true;
                     try {
-                        if (remoteData) {
+                        if (remoteData && typeof remoteData === 'object') {
                             hydrateStateFromPayload(remoteData);
-                            writeLocalStorageBackup();
                             refreshAllViewsAfterSync();
                         } else {
-                            isApplyingRemoteSnapshot = false;
-                            saveState();
+                            pushStateToFirebaseRealtime();
                         }
                     } finally {
                         isApplyingRemoteSnapshot = false;
                     }
-                }, () => {});
-            } catch (err) {
-                rtdbInstance = null;
-            }
-        }
-
-        /* Porta secreta: 3 toques rápidos na logo (1,2s) + 1 toque em direitos reservados */
-        function triggerSecretTapFeedback(el) {
-            if (!el) return;
-            el.classList.remove('tap-feedback');
-            void el.offsetWidth;
-            el.classList.add('tap-feedback');
-            setTimeout(() => el.classList.remove('tap-feedback'), 140);
-        }
-
-        function handleSecretLogoTap(sourceEl) {
-            triggerSecretTapFeedback(sourceEl);
-
-            if (isProAuthenticated) {
-                showProDashboard();
-                return;
-            }
-
-            const now = Date.now();
-            if (logoTapCount > 0 && (now - logoTapTimer) > 1200) {
-                logoTapCount = 0;
-            }
-
-            logoTapCount += 1;
-            logoTapTimer = now;
-
-            if (logoTapCount >= 3) {
-                logoTapCount = 0;
-                logoTapTimer = 0;
-                openProPinModal();
-            }
-        }
-
-        function bindSecretPanelTriggers() {
-            const triggers = document.querySelectorAll('.secret-logo-trigger');
-            triggers.forEach(el => {
-                if (el.dataset.secretBound === 'true') return;
-                el.dataset.secretBound = 'true';
-
-                let lastPointerHandledAt = 0;
-
-                el.addEventListener('pointerdown', function(ev) {
-                    if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-                    lastPointerHandledAt = Date.now();
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    handleSecretLogoTap(el);
+                }, (error) => {
+                    console.warn('Erro na escuta em tempo real do Firebase:', error);
                 });
-
-                el.addEventListener('click', function(ev) {
-                    if (Date.now() - lastPointerHandledAt < 400) {
-                        ev.preventDefault();
-                        ev.stopPropagation();
-                        return;
-                    }
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    handleSecretLogoTap(el);
-                });
-
-                el.addEventListener('keydown', function(ev) {
-                    if (ev.key === 'Enter' || ev.key === ' ') {
-                        ev.preventDefault();
-                        ev.stopPropagation();
-                        handleSecretLogoTap(el);
-                    }
-                });
-            });
-        }
-
-        function openProAccessDirect() {
-            if (isProAuthenticated) {
-                showProDashboard();
-            } else {
-                openProPinModal();
+            } catch (e) {
+                console.warn('Firebase RTDB não inicializado:', e);
             }
         }
 
-        function openProPinModal() {
-            logoTapCount = 0;
-            logoTapTimer = 0;
-            closePromoPopupModal();
-            closeRouteModal();
-            const modal = document.getElementById('pro-pin-modal');
-            const input = document.getElementById('pro-pin-input');
-            input.value = '';
-            modal.classList.remove('hidden');
-            setTimeout(() => input.focus(), 120);
+        function saveState() {
+            state.bookings = (state.bookings || []).filter(b => b && b.id && !deletedBookingIds.has(String(b.id)));
+            localStorage.setItem('slb_v12_categories', JSON.stringify(state.categories));
+            localStorage.setItem('slb_v12_services', JSON.stringify(state.services));
+            localStorage.setItem('slb_v12_combos', JSON.stringify(state.combos));
+            localStorage.setItem('slb_v12_promo', JSON.stringify(state.promoPopup));
+            localStorage.setItem('slb_v12_staff', JSON.stringify(state.staff));
+            localStorage.setItem('slb_v12_site', JSON.stringify(state.siteContent));
+            localStorage.setItem('slb_v12_slots', JSON.stringify(state.slots));
+            localStorage.setItem('slb_v12_weekdays', JSON.stringify(state.weekdays));
+            localStorage.setItem('slb_v12_bookings', JSON.stringify(state.bookings));
+            localStorage.setItem('slb_v12_deleted_bookings', JSON.stringify(Array.from(deletedBookingIds)));
+            localStorage.setItem('slb_v12_pin', state.proPin);
+
+            renderFooterAndContacts();
+            pushStateToFirebaseRealtime();
         }
 
-        function closeProPinModal() {
-            document.getElementById('pro-pin-modal').classList.add('hidden');
-        }
+        /* Renderização de contatos, instagrams e rodapé */
+        function renderFooterAndContacts() {
+            const c = state.siteContent;
+            const waDigits = (c.contactWaDigits || '5511999999999').replace(/\D/g, '');
+            const waHref = `https://wa.me/${waDigits}`;
 
-        function submitProPin(e) {
-            e.preventDefault();
-            const val = document.getElementById('pro-pin-input').value.trim();
-            if (val === state.proPin) {
-                closeProPinModal();
-                isProAuthenticated = true;
-                document.getElementById('pro-active-badge').classList.remove('hidden');
-                document.getElementById('pro-active-badge').classList.add('flex');
-                showProDashboard();
-                showToast('Painel Liberado', 'Bem-vinda ao painel profissional.');
-            } else {
-                showToast('Senha Incorreta', 'Verifique a senha e tente novamente.');
-                document.getElementById('pro-pin-input').select();
+            const floatWa = document.getElementById('floating-wa-btn');
+            if (floatWa) floatWa.href = waHref;
+
+            const phoneEl = document.getElementById('public-contact-phone');
+            if (phoneEl) {
+                phoneEl.innerHTML = `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="hover:text-terracotta underline">${c.contactPhone || ''}</a>`;
+            }
+
+            const hoursEl = document.getElementById('public-contact-hours');
+            if (hoursEl) hoursEl.innerText = c.contactHours || '';
+
+            const footerAddr = document.getElementById('footer-address-text');
+            if (footerAddr) footerAddr.innerText = c.contactAddress || '';
+
+            const modalAddr = document.getElementById('modal-route-address');
+            if (modalAddr) modalAddr.innerText = c.contactAddress || '';
+
+            const encodedAddr = encodeURIComponent(c.contactAddress || 'Rua Afonso Sanches, 27 - Jardim São Bento Novo, São Paulo - SP');
+            const mapsLink = document.getElementById('route-maps-link');
+            const uberLink = document.getElementById('route-uber-link');
+            const wazeLink = document.getElementById('route-waze-link');
+            if (mapsLink) mapsLink.href = `https://www.google.com/maps/search/?api=1&query=${encodedAddr}`;
+            if (uberLink) uberLink.href = `https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=${encodedAddr}`;
+            if (wazeLink) wazeLink.href = `https://waze.com/ul?q=${encodedAddr}&navigate=yes`;
+
+            const sheetUrl = c.sheetUrl || DEFAULT_SPREADSHEET_URL;
+            const headerSheetLink = document.getElementById('pro-header-sheet-link');
+            const configSheetBtn = document.getElementById('pro-config-sheet-btn');
+            if (headerSheetLink) headerSheetLink.href = sheetUrl;
+            if (configSheetBtn) configSheetBtn.href = sheetUrl;
+
+            const igs = (c.instagrams || []).filter(ig => ig.handle || ig.url);
+
+            const aboutIgList = document.getElementById('public-contact-instagrams-list');
+            if (aboutIgList) {
+                aboutIgList.innerHTML = igs.map(ig => {
+                    const cleanHandle = (ig.handle || '').startsWith('@') ? ig.handle : (ig.handle ? `@${ig.handle}` : '@instagram');
+                    const url = ig.url || `https://instagram.com/${cleanHandle.replace('@', '')}`;
+                    return `
+                        <a href="${url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-white border border-gold-bronze/50 text-xs font-bold text-olive hover:border-gold flex items-center space-x-1.5">
+                            <i class="fa-brands fa-instagram text-terracotta"></i>
+                            <span>${ig.label ? `${ig.label}: ` : ''}${cleanHandle}</span>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            const footerIgList = document.getElementById('footer-instagrams-list');
+            if (footerIgList) {
+                footerIgList.innerHTML = igs.map(ig => {
+                    const cleanHandle = (ig.handle || '').startsWith('@') ? ig.handle : (ig.handle ? `@${ig.handle}` : '@instagram');
+                    const url = ig.url || `https://instagram.com/${cleanHandle.replace('@', '')}`;
+                    return `
+                        <a href="${url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-olive-deep/80 hover:bg-olive-deep border border-gold-bronze/40 text-[11px] font-semibold text-cream hover:text-gold flex items-center space-x-1.5">
+                            <i class="fa-brands fa-instagram text-gold"></i>
+                            <span>${cleanHandle}</span>
+                        </a>
+                    `;
+                }).join('');
+            }
+
+            const highlightsEl = document.getElementById('public-about-highlights');
+            if (highlightsEl) {
+                const hList = [c.aboutH1, c.aboutH2, c.aboutH3].filter(Boolean);
+                highlightsEl.innerHTML = hList.map(h => `
+                    <div class="p-4 rounded-2xl bg-cream border border-gold-bronze/40 text-center">
+                        <i class="fa-solid fa-spa text-gold text-lg mb-1.5"></i>
+                        <p class="text-xs font-bold text-olive">${h}</p>
+                    </div>
+                `).join('');
             }
         }
 
-        function showProDashboard() {
-            document.getElementById('public-container').classList.add('hidden');
-            document.getElementById('pro-dashboard').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function backToPublicSite() {
-            navigateMainTab('agendar');
-        }
-
-        function logoutProMode() {
-            isProAuthenticated = false;
-            document.getElementById('pro-active-badge').classList.add('hidden');
-            document.getElementById('pro-active-badge').classList.remove('flex');
-            navigateMainTab('agendar');
-        }
-
-        /* Planilha Google Sheets (Mês a Mês + Consolidado Anual) */
+        /* Planilha Mês a Mês + Consolidado Anual */
         function buildSheetRowsForBookings(bookingsList) {
             const rows = [];
-            const sortedBookings = [...bookingsList].sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
-
-            sortedBookings.forEach(b => {
+            (bookingsList || []).forEach(b => {
                 const segs = (b.segments && b.segments.length > 0)
                     ? b.segments
-                    : [{
-                        serviceName: 'Atendimento',
-                        staffName: 'Equipe',
-                        startMin: timeToMinutes(b.time || '09:00'),
-                        endMin: timeToMinutes(b.endTime || '10:00'),
-                        duration: b.totalDuration || 60,
-                        price: 0
-                    }];
+                    : [{ serviceName: 'Atendimento', staffName: 'Equipe', startMin: timeToMinutes(b.time), endMin: timeToMinutes(b.endTime || b.time), duration: b.totalDuration || 60, price: 0 }];
 
-                segs.forEach(seg => {
-                    const itemObj = findCatalogItemById(seg.serviceId);
-                    const priceVal = typeof seg.price === 'number' ? seg.price : (itemObj ? Number(itemObj.price || 0) : 0);
-
+                segs.forEach(s => {
                     rows.push({
+                        abaMes: getMonthTabLabel(b.date),
+                        abaAno: getYearTabLabel(b.date),
                         id: b.id,
-                        dateISO: b.date,
                         dateBR: formatDateBR(b.date),
                         weekday: getDayOfWeekName(b.date),
-                        start: minutesToTime(seg.startMin),
-                        end: minutesToTime(seg.endMin),
-                        duration: seg.duration,
-                        clientName: b.clientName,
-                        phone: b.phone,
+                        start: minutesToTime(s.startMin),
+                        end: minutesToTime(s.endMin),
+                        duration: Number(s.duration || 0),
+                        clientName: b.clientName || '',
+                        phone: b.phone || '',
                         dobBR: b.dob ? formatDateBR(b.dob) : '',
-                        serviceName: seg.serviceName,
-                        staffName: seg.staffName,
-                        price: priceVal,
-                        status: b.status,
+                        serviceName: s.serviceName || '',
+                        staffName: s.staffName || '',
+                        price: Number(s.price || 0),
+                        status: b.status || 'pendente',
                         notes: b.notes || '',
-                        createdAt: b.createdAt || formatDateBR(b.date),
-                        abaMes: getMonthTabLabel(b.date),
-                        abaAno: getYearTabLabel(b.date)
+                        createdAt: b.createdAt || ''
                     });
                 });
             });
-
             return rows;
         }
 
-        function pushBookingsToSheetWebhook(bookingsToSend, showFeedback = false) {
+        async function pushBookingsToSheetWebhook(bookingsList, showFeedback = false) {
             const webhookUrl = (state.siteContent.sheetWebhookUrl || '').trim();
-            if (!webhookUrl) {
+            const rows = buildSheetRowsForBookings(bookingsList);
+            if (!webhookUrl || rows.length === 0) {
                 if (showFeedback) {
-                    showToast('Planilha Local Pronta', 'Use "Baixar Planilha" ou cole a URL do Apps Script para envio automático.');
+                    showToast('Planilha Pronta', 'Use "Baixar Planilha (Mês + Ano)" ou configure a URL do Apps Script.');
                 }
                 return;
             }
-
-            const rows = buildSheetRowsForBookings(bookingsToSend);
-            const payload = {
-                spreadsheetId: extractSpreadsheetId(state.siteContent.sheetUrl),
-                spreadsheetUrl: state.siteContent.sheetUrl || DEFAULT_SPREADSHEET_URL,
-                rows
-            };
-
             try {
-                fetch(webhookUrl, {
+                await fetch(webhookUrl, {
                     method: 'POST',
                     mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        spreadsheetId: extractSpreadsheetId(state.siteContent.sheetUrl),
+                        rows
+                    })
                 });
                 if (showFeedback) {
-                    showToast('Sincronizado!', `${rows.length} registro(s) enviado(s) para a planilha.`);
+                    showToast('Enviado para Planilha!', `${rows.length} linha(s) enviadas por mês e ano.`);
                 }
             } catch (err) {
                 if (showFeedback) {
-                    showToast('Falha na Rede', 'Verifique sua conexão e tente novamente.');
+                    showToast('Aviso', 'Não foi possível enviar automaticamente. Baixe a planilha mês a mês.');
                 }
             }
         }
@@ -2090,12 +2174,8 @@
                 .replace(/'/g, '&apos;');
         }
 
-        function sanitizeWorksheetName(name) {
-            return String(name).replace(/[\\/?*[\]:]/g, '-').substring(0, 31);
-        }
-
         function buildWorksheetXml(sheetName, rows) {
-            const safeName = sanitizeWorksheetName(sheetName);
+            const safeName = String(sheetName || 'Agendamentos').replace(/[\\/?*[\]:]/g, '').substring(0, 31) || 'Agendamentos';
             const headers = [
                 'ID', 'Data', 'Dia da Semana', 'Início', 'Fim', 'Duração (min)',
                 'Cliente', 'WhatsApp', 'Nascimento', 'Procedimento', 'Profissional',
@@ -2192,11 +2272,11 @@
  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
  <Styles>
   <Style ss:ID="Header">
-   <Font ss:Bold="1" ss:Color="#c99f2c"/>
-   <Interior ss:Color="#344434" ss:Pattern="Solid"/>
+   <Font ss:Bold="1" ss:Color="#DAA520"/>
+   <Interior ss:Color="#354931" ss:Pattern="Solid"/>
   </Style>
   <Style ss:ID="Total">
-   <Font ss:Bold="1" ss:Color="#263326"/>
+   <Font ss:Bold="1" ss:Color="#263623"/>
    <Interior ss:Color="#F3EEE4" ss:Pattern="Solid"/>
   </Style>
  </Styles>
@@ -2248,8 +2328,8 @@
           sheet = ss.insertSheet(nomeAba);
           sheet.appendRow(cabecalho);
           sheet.getRange(1, 1, 1, cabecalho.length)
-            .setBackground("#344434")
-            .setFontColor("#c99f2c")
+            .setBackground("#354931")
+            .setFontColor("#DAA520")
             .setFontWeight("bold");
         }
         var dadosExistentes = sheet.getDataRange().getValues();
@@ -2294,7 +2374,7 @@
             showToast('Código Copiado!', 'Cole no Apps Script da sua planilha Google.');
         }
 
-        /* Renderização do conteúdo do site */
+        /* Renderização do conteúdo do site, linha do tempo e galeria da aba Sobre */
         function updateHeroPhraseCounter(val) {
             const counterEl = document.getElementById('hero-phrase-counter');
             if (!counterEl) return;
@@ -2318,88 +2398,87 @@
             document.getElementById('public-about-body').innerText = c.aboutBody;
             document.getElementById('public-about-address').innerText = c.contactAddress;
 
-            const studioPhotoWrapper = document.getElementById('public-studio-photo-wrapper');
-            const studioPhotoImg = document.getElementById('public-studio-photo');
-            const editStudioPreviewBox = document.getElementById('edit-studio-photo-preview-box');
-            const editStudioPreviewImg = document.getElementById('edit-studio-photo-preview');
-            const removeStudioBtn = document.getElementById('remove-studio-photo-btn');
+            const milestones = (Array.isArray(c.timelineMilestones) && c.timelineMilestones.length > 0)
+                ? c.timelineMilestones
+                : DEFAULT_TIMELINE_MILESTONES;
 
-            if (c.studioPhoto && c.studioPhoto.trim()) {
-                studioPhotoImg.src = c.studioPhoto;
-                studioPhotoWrapper.classList.remove('hidden');
-
-                editStudioPreviewImg.src = c.studioPhoto;
-                editStudioPreviewBox.classList.remove('hidden');
-                removeStudioBtn.classList.remove('hidden');
-            } else {
-                studioPhotoWrapper.classList.add('hidden');
-                editStudioPreviewBox.classList.add('hidden');
-                removeStudioBtn.classList.add('hidden');
-            }
-            document.getElementById('edit-studio-photo-url').value = (c.studioPhoto && !c.studioPhoto.startsWith('data:')) ? c.studioPhoto : '';
-
-            document.getElementById('public-about-highlights').innerHTML = [c.aboutH1, c.aboutH2, c.aboutH3].map((item, idx) => {
-                const icons = ['fa-heart', 'fa-spa', 'fa-shield-heart'];
-                return `
-                    <div class="p-4 rounded-2xl bg-cream border border-gold-bronze/40 flex items-center space-x-3">
-                        <div class="w-9 h-9 rounded-full bg-olive text-gold flex items-center justify-center shrink-0">
-                            <i class="fa-solid ${icons[idx]} text-xs"></i>
+            const timelineEl = document.getElementById('public-about-timeline');
+            if (timelineEl) {
+                timelineEl.innerHTML = milestones.map((m, idx) => {
+                    const isFinal = idx === milestones.length - 1;
+                    return `
+                        <div class="relative flex items-start gap-3.5 sm:gap-5">
+                            <div class="w-10 h-10 rounded-full ${isFinal ? 'bg-terracotta text-white border-2 border-gold shadow-md' : 'bg-olive text-gold border border-gold-bronze/60'} flex items-center justify-center text-xs font-bold shrink-0 z-10">
+                                ${idx + 1}
+                            </div>
+                            <div class="flex-1 p-4 rounded-2xl ${isFinal ? 'bg-cream-alt border-2 border-gold shadow-sm' : 'bg-cream border border-gold-bronze/40'} space-y-1">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isFinal ? 'bg-terracotta text-white' : 'bg-olive text-gold'}">
+                                    ${m.period || ''}
+                                </span>
+                                <p class="text-xs sm:text-sm text-olive/95 leading-relaxed pt-0.5">${m.text || ''}</p>
+                            </div>
                         </div>
-                        <span class="text-xs font-bold text-olive">${item}</span>
-                    </div>
-                `;
-            }).join('');
-
-            document.getElementById('public-contact-phone').innerText = c.contactPhone;
-            document.getElementById('public-contact-hours').innerText = c.contactHours;
-
-            const instas = (c.instagrams && c.instagrams.length > 0) ? c.instagrams : DEFAULT_SITE_CONTENT.instagrams;
-            document.getElementById('public-contact-instagrams-list').innerHTML = instas.map(ig => {
-                const cleanHandle = ig.handle.startsWith('@') ? ig.handle : `@${ig.handle}`;
-                const link = ig.url || `https://instagram.com/${cleanHandle.replace('@', '')}`;
-                return `
-                    <a href="${link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-white hover:bg-cream-alt border border-gold-bronze/60 text-xs font-bold text-olive transition-all">
-                        <i class="fa-brands fa-instagram text-terracotta"></i>
-                        <span>${ig.label ? `${ig.label}: ` : ''}${cleanHandle}</span>
-                    </a>
-                `;
-            }).join('');
-
-            document.getElementById('footer-instagrams-list').innerHTML = instas.map(ig => {
-                const cleanHandle = ig.handle.startsWith('@') ? ig.handle : `@${ig.handle}`;
-                const link = ig.url || `https://instagram.com/${cleanHandle.replace('@', '')}`;
-                return `
-                    <a href="${link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-gold-bronze/40 text-[11px] font-semibold text-gold-champagne transition-all">
-                        <i class="fa-brands fa-instagram text-gold"></i>
-                        <span>${cleanHandle}</span>
-                    </a>
-                `;
-            }).join('');
-
-            const sheetHref = c.sheetUrl || DEFAULT_SPREADSHEET_URL;
-            document.getElementById('pro-header-sheet-link').href = sheetHref;
-            document.getElementById('pro-config-sheet-btn').href = sheetHref;
-            document.getElementById('config-sheet-url').value = sheetHref;
-            document.getElementById('config-sheet-webhook').value = c.sheetWebhookUrl || '';
-
-            document.getElementById('footer-address-text').innerText = c.contactAddress;
-            document.getElementById('modal-route-address').innerText = c.contactAddress;
-            document.getElementById('floating-wa-btn').href = `https://wa.me/${c.contactWaDigits}?text=${encodeURIComponent('Olá! Gostaria de falar com o Studio La Belleza 🌿')}`;
-
-            const encAddr = encodeURIComponent(c.contactAddress);
-            document.getElementById('route-maps-link').href = `https://www.google.com/maps/search/?api=1&query=${encAddr}`;
-            document.getElementById('route-uber-link').href = `https://m.uber.com/ul/?action=setPickup&dropoff[formatted_address]=${encAddr}`;
-            document.getElementById('route-waze-link').href = `https://waze.com/ul?q=${encAddr}&navigate=yes`;
-
-            const editHeroInput = document.getElementById('edit-hero-phrase');
-            if (editHeroInput) {
-                editHeroInput.value = cleanHeroPhrase;
-                updateHeroPhraseCounter(cleanHeroPhrase);
+                    `;
+                }).join('');
             }
-            document.getElementById('edit-pro-page-title').value = c.proPageTitle;
-            document.getElementById('edit-pro-page-subtitle').value = c.proPageSubtitle;
+
+            const photoCount = Number(c.aboutPhotoCount) === 2 ? 2 : 3;
+            const photosRaw = Array.isArray(c.aboutPhotos) ? c.aboutPhotos : ['', '', ''];
+            const activePhotos = [0, 1, 2]
+                .slice(0, photoCount)
+                .map((slotIdx) => {
+                    let src = (photosRaw[slotIdx] || '').trim();
+                    if (!src && slotIdx === photoCount - 1 && c.studioPhoto && c.studioPhoto.trim()) {
+                        src = c.studioPhoto.trim();
+                    }
+                    return { slotIdx, src };
+                })
+                .filter(item => Boolean(item.src));
+
+            const galleryWrapper = document.getElementById('public-studio-gallery-wrapper');
+            const galleryGrid = document.getElementById('public-studio-gallery-grid');
+
+            if (galleryWrapper && galleryGrid) {
+                if (activePhotos.length > 0) {
+                    galleryWrapper.classList.remove('hidden');
+                    galleryGrid.innerHTML = activePhotos.map((item) => {
+                        const isThirdHighlight = photoCount === 3 && item.slotIdx === 2;
+                        const spanClass = isThirdHighlight ? 'sm:col-span-2' : '';
+                        const cardBorder = isThirdHighlight
+                            ? 'border-2 border-gold bg-cream-alt shadow-md'
+                            : 'border border-gold-bronze/45 bg-cream shadow-sm';
+                        const heightClass = isThirdHighlight ? 'max-h-[440px]' : 'max-h-64';
+                        const badgeText = isThirdHighlight
+                            ? 'Espaço hoje — Destaque'
+                            : (item.slotIdx === 0 ? 'Início da Jornada' : 'Evolução & Cuidado');
+
+                        return `
+                            <figure class="${spanClass} rounded-2xl overflow-hidden ${cardBorder} p-2.5 space-y-2 transition-all">
+                                <div class="relative overflow-hidden rounded-xl">
+                                    <img src="${item.src}" alt="${badgeText} — Studio La Belleza" class="w-full ${heightClass} object-cover rounded-xl">
+                                    <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow ${isThirdHighlight ? 'bg-terracotta text-white border border-gold' : 'bg-olive/90 text-gold'}">
+                                        ${isThirdHighlight ? '<i class="fa-solid fa-crown text-gold mr-1"></i>' : ''}${badgeText}
+                                    </span>
+                                </div>
+                                <figcaption class="px-1 text-[11px] ${isThirdHighlight ? 'font-bold text-olive' : 'text-olive/75'} flex items-center justify-between">
+                                    <span>${badgeText}</span>
+                                    ${isThirdHighlight ? '<span class="text-terracotta uppercase tracking-wider text-[10px]">Foto Principal Atual</span>' : ''}
+                                </figcaption>
+                            </figure>
+                        `;
+                    }).join('');
+                } else {
+                    galleryWrapper.classList.add('hidden');
+                    galleryGrid.innerHTML = '';
+                }
+            }
+
+            renderEditTimelineList();
+            renderEditAboutPhotosSlots();
             document.getElementById('edit-about-title').value = c.aboutTitle;
             document.getElementById('edit-about-body').value = c.aboutBody;
+            const photoCountSel = document.getElementById('edit-about-photo-count');
+            if (photoCountSel) photoCountSel.value = String(photoCount);
             document.getElementById('edit-about-h1').value = c.aboutH1;
             document.getElementById('edit-about-h2').value = c.aboutH2;
             document.getElementById('edit-about-h3').value = c.aboutH3;
@@ -2409,30 +2488,150 @@
             document.getElementById('edit-contact-hours').value = c.contactHours;
 
             renderEditInstagramsList();
+            renderFooterAndContacts();
         }
 
-        function handleStudioPhotoFile(event) {
+        function renderEditTimelineList() {
+            const container = document.getElementById('edit-about-timeline-list');
+            if (!container) return;
+            const milestones = (Array.isArray(state.siteContent.timelineMilestones) && state.siteContent.timelineMilestones.length > 0)
+                ? state.siteContent.timelineMilestones
+                : DEFAULT_TIMELINE_MILESTONES;
+
+            container.innerHTML = milestones.map((m, idx) => `
+                <div class="p-3 rounded-xl bg-cream border border-gold-bronze/45 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 flex-1">
+                            <span class="w-6 h-6 rounded-full bg-olive text-gold text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                            <input type="text" value="${m.period || ''}" onchange="updateTimelineMilestone(${idx}, 'period', this.value)" placeholder="Período (ex: 2016 ou Março de 2026)" class="px-2.5 py-1.5 rounded-lg border border-gold-bronze/50 bg-white text-xs font-bold text-terracotta w-44 sm:w-52">
+                        </div>
+                        ${milestones.length > 1 ? `
+                            <button type="button" onclick="removeTimelineMilestone(${idx})" class="text-olive/50 hover:text-terracotta p-1.5" title="Remover marco">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                    <textarea rows="2" onchange="updateTimelineMilestone(${idx}, 'text', this.value)" placeholder="Descreva este momento da história..." class="w-full px-2.5 py-1.5 rounded-lg border border-gold-bronze/50 bg-white text-xs text-olive leading-relaxed">${m.text || ''}</textarea>
+                </div>
+            `).join('');
+        }
+
+        function addTimelineMilestone() {
+            state.siteContent.timelineMilestones = state.siteContent.timelineMilestones || [...DEFAULT_TIMELINE_MILESTONES];
+            state.siteContent.timelineMilestones.push({
+                id: 'tl-' + Date.now(),
+                period: 'Novo Marco',
+                text: ''
+            });
+            saveState();
+            renderSiteContent();
+            showToast('Marco Adicionado', 'Preencha o período e o relato da etapa.');
+        }
+
+        function updateTimelineMilestone(index, field, val) {
+            if (!Array.isArray(state.siteContent.timelineMilestones) || !state.siteContent.timelineMilestones[index]) return;
+            state.siteContent.timelineMilestones[index][field] = val;
+            saveState();
+            renderSiteContent();
+        }
+
+        function removeTimelineMilestone(index) {
+            if (!Array.isArray(state.siteContent.timelineMilestones) || state.siteContent.timelineMilestones.length <= 1) return;
+            state.siteContent.timelineMilestones.splice(index, 1);
+            saveState();
+            renderSiteContent();
+            showToast('Marco Removido', 'Etapa removida da linha do tempo.');
+        }
+
+        function changeAboutPhotoCount(val) {
+            state.siteContent.aboutPhotoCount = Number(val) === 2 ? 2 : 3;
+            saveState();
+            renderSiteContent();
+        }
+
+        function renderEditAboutPhotosSlots() {
+            const container = document.getElementById('edit-about-photos-slots');
+            if (!container) return;
+
+            const photoCount = Number(state.siteContent.aboutPhotoCount) === 2 ? 2 : 3;
+            const photos = Array.isArray(state.siteContent.aboutPhotos) ? state.siteContent.aboutPhotos : ['', '', ''];
+            const labels = [
+                'Foto 1 — Início / Sonho',
+                'Foto 2 — Evolução / Identidade',
+                'Foto 3 — Espaço hoje (Destaque)'
+            ];
+
+            container.className = photoCount === 2
+                ? 'grid grid-cols-1 md:grid-cols-2 gap-3'
+                : 'grid grid-cols-1 md:grid-cols-3 gap-3';
+
+            container.innerHTML = [0, 1, 2].slice(0, photoCount).map((idx) => {
+                const isThirdHighlight = photoCount === 3 && idx === 2;
+                const currentVal = photos[idx] || '';
+                const urlInputVal = currentVal.startsWith('data:') ? '' : currentVal;
+
+                return `
+                    <div class="p-3 rounded-2xl ${isThirdHighlight ? 'bg-cream-alt border-2 border-gold shadow-sm' : 'bg-cream border border-gold-bronze/45'} space-y-2">
+                        <div class="flex items-center justify-between gap-1">
+                            <span class="text-[11px] font-bold ${isThirdHighlight ? 'text-terracotta' : 'text-olive'}">${labels[idx]}</span>
+                            ${isThirdHighlight ? '<span class="px-2 py-0.5 rounded-full bg-terracotta text-white text-[9px] font-bold uppercase">Destaque</span>' : ''}
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <label class="px-2.5 py-1.5 rounded-xl bg-olive hover:bg-olive-deep text-gold text-[10px] font-bold cursor-pointer shrink-0">
+                                <i class="fa-solid fa-camera mr-1"></i>Enviar Foto
+                                <input type="file" accept="image/*" onchange="handleAboutSlotPhotoFile(${idx}, event)" class="hidden">
+                            </label>
+                            ${currentVal ? `
+                                <button type="button" onclick="removeAboutSlotPhoto(${idx})" class="px-2 py-1.5 rounded-xl bg-terracotta text-white text-[10px] font-bold shrink-0">
+                                    Limpar
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <input type="url" value="${urlInputVal}" onchange="updateAboutSlotPhotoUrl(${idx}, this.value)" placeholder="URL da imagem..." class="w-full px-2.5 py-1.5 rounded-lg border border-gold-bronze/50 bg-white text-[11px]">
+
+                        ${currentVal ? `
+                            <img src="${currentVal}" alt="${labels[idx]}" class="w-full h-28 object-cover rounded-xl border border-gold-bronze/40">
+                        ` : `
+                            <div class="w-full h-24 rounded-xl border border-dashed border-gold-bronze/50 bg-white/70 flex items-center justify-center text-[10px] text-olive/55">
+                                Sem foto selecionada
+                            </div>
+                        `}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleAboutSlotPhotoFile(slotIndex, event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            compressImageFile(file, 960, (compressedDataUrl) => {
-                state.siteContent.studioPhoto = compressedDataUrl;
+            const maxW = (Number(state.siteContent.aboutPhotoCount) === 3 && slotIndex === 2) ? 1080 : 760;
+            compressImageFile(file, maxW, (compressedDataUrl) => {
+                if (!Array.isArray(state.siteContent.aboutPhotos)) state.siteContent.aboutPhotos = ['', '', ''];
+                state.siteContent.aboutPhotos[slotIndex] = compressedDataUrl;
+                if (slotIndex === 2) state.siteContent.studioPhoto = compressedDataUrl;
                 saveState();
                 renderSiteContent();
-                showToast('Foto do Espaço Salva', 'A imagem já aparece na aba Sobre o Studio.');
+                showToast('Foto Atualizada', `Foto ${slotIndex + 1} salva na seção Sobre.`);
             });
         }
 
-        function updateStudioPhotoUrl(urlVal) {
-            state.siteContent.studioPhoto = urlVal.trim();
+        function updateAboutSlotPhotoUrl(slotIndex, urlVal) {
+            if (!Array.isArray(state.siteContent.aboutPhotos)) state.siteContent.aboutPhotos = ['', '', ''];
+            state.siteContent.aboutPhotos[slotIndex] = urlVal.trim();
+            if (slotIndex === 2) state.siteContent.studioPhoto = urlVal.trim();
             saveState();
             renderSiteContent();
         }
 
-        function removeStudioPhoto() {
-            state.siteContent.studioPhoto = '';
+        function removeAboutSlotPhoto(slotIndex) {
+            if (!Array.isArray(state.siteContent.aboutPhotos)) state.siteContent.aboutPhotos = ['', '', ''];
+            state.siteContent.aboutPhotos[slotIndex] = '';
+            if (slotIndex === 2) state.siteContent.studioPhoto = '';
             saveState();
             renderSiteContent();
-            showToast('Foto Removida', 'Foto do espaço removida.');
+            showToast('Foto Removida', `Foto ${slotIndex + 1} removida.`);
         }
 
         function renderEditInstagramsList() {
@@ -2493,6 +2692,17 @@
             state.siteContent.proPageSubtitle = document.getElementById('edit-pro-page-subtitle').value.trim();
             state.siteContent.aboutTitle = document.getElementById('edit-about-title').value.trim();
             state.siteContent.aboutBody = document.getElementById('edit-about-body').value.trim();
+            const photoCountSel = document.getElementById('edit-about-photo-count');
+            if (photoCountSel) {
+                state.siteContent.aboutPhotoCount = Number(photoCountSel.value) === 2 ? 2 : 3;
+            }
+            if (!Array.isArray(state.siteContent.timelineMilestones) || state.siteContent.timelineMilestones.length === 0) {
+                state.siteContent.timelineMilestones = [...DEFAULT_TIMELINE_MILESTONES];
+            }
+            if (!Array.isArray(state.siteContent.aboutPhotos)) {
+                state.siteContent.aboutPhotos = ['', '', ''];
+            }
+            state.siteContent.studioPhoto = state.siteContent.aboutPhotos[2] || state.siteContent.studioPhoto || '';
             state.siteContent.aboutH1 = document.getElementById('edit-about-h1').value.trim();
             state.siteContent.aboutH2 = document.getElementById('edit-about-h2').value.trim();
             state.siteContent.aboutH3 = document.getElementById('edit-about-h3').value.trim();
@@ -2519,7 +2729,7 @@
                     <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-gold space-y-4">
                         <div class="flex items-center justify-between border-b border-cream-alt pb-3">
                             <div>
-                                <span class="px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider">Combos & Pacotes</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider">Combos &amp; Pacotes</span>
                                 <h3 class="text-lg font-serif font-semibold text-olive mt-1">Pacotes Especiais com Valores Promocionais</h3>
                             </div>
                         </div>
@@ -2618,14 +2828,14 @@
                                  alt="${st.name}"
                                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                                  class="w-full h-full rounded-full object-cover bg-olive">
-                            <div style="display:none;" class="w-full h-full rounded-full bg-olive text-gold-champagne font-serif text-xl font-bold items-center justify-center">
+                            <div style="display:none;" class="w-full h-full rounded-full bg-olive text-gold-bronze font-serif text-xl font-bold items-center justify-center">
                                 ${initials}
                             </div>
                         </div>
                     `
                     : `
                         <div class="relative w-24 h-24 mx-auto rounded-full p-1 bg-gradient-to-tr from-gold-bronze via-gold to-gold-bronze shadow-md">
-                            <div class="w-full h-full rounded-full bg-olive text-gold-champagne font-serif text-xl font-bold flex items-center justify-center tracking-wider">
+                            <div class="w-full h-full rounded-full bg-olive text-gold-bronze font-serif text-xl font-bold flex items-center justify-center tracking-wider">
                                 ${initials}
                             </div>
                         </div>
@@ -2731,7 +2941,7 @@
                     comboHtml += `
                         <label class="p-3.5 rounded-2xl bg-white border-2 ${checked ? 'border-olive shadow-md' : 'border-gold-bronze/45'} transition-all cursor-pointer flex flex-col justify-between gap-2">
                             <div class="flex items-start space-x-2.5">
-                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleClientService('${cmb.id}', this.checked)" class="w-4 h-4 mt-0.5 accent-[#344434] shrink-0">
+                                <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleClientService('${cmb.id}', this.checked)" class="w-4 h-4 mt-0.5 accent-[#354931] shrink-0">
                                 <div class="space-y-1">
                                     <span class="text-xs font-bold text-olive block leading-snug">${cmb.name}</span>
                                     <p class="text-[11px] text-olive/75 leading-relaxed">${cmb.description || ''}</p>
@@ -2794,7 +3004,7 @@
                         <div class="p-3 rounded-xl bg-white border ${checked ? 'border-gold shadow-sm' : 'border-gold-bronze/30'} transition-all">
                             <label class="flex items-center justify-between gap-2 cursor-pointer">
                                 <div class="flex items-center space-x-2.5 min-w-0">
-                                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleClientService('${item.id}', this.checked)" class="w-4 h-4 accent-[#344434] shrink-0">
+                                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleClientService('${item.id}', this.checked)" class="w-4 h-4 accent-[#354931] shrink-0">
                                     <div class="min-w-0">
                                         <span class="text-xs font-semibold text-olive block truncate">${item.name}</span>
                                         <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
@@ -3280,13 +3490,13 @@
             if (!b) return;
             const cronograma = (b.segments || []).map(s => `${s.serviceName} (${minutesToTime(s.startMin)}-${minutesToTime(s.endMin)})`).join(', ');
 
-            const message = `Olá, ${b.clientName}! 🌿\n\n` +
+            const message = `Olá, ${b.clientName}! \n\n` +
                 `Passando para confirmar seu atendimento no *Studio La Belleza*:\n\n` +
                 `📅 *Data:* ${formatDateBR(b.date)}\n` +
                 `⏰ *Horário:* ${b.time} às ${b.endTime}\n` +
                 `💅 *Cronograma:* ${cronograma}\n` +
                 `📍 *Local:* ${state.siteContent.contactAddress}\n\n` +
-                `Podemos confirmar sua presença? Te esperamos! 💚`;
+                `Podemos confirmar sua presença? Te esperamos!`;
 
             copyText(message);
             const digits = b.phone.replace(/\D/g, '');
@@ -3502,7 +3712,7 @@
                             </div>
                             <label class="flex items-center justify-between gap-2 pt-1 text-[11px] text-olive font-semibold cursor-pointer">
                                 <span>Exibir "A partir de":</span>
-                                <input type="checkbox" ${s.priceFrom ? 'checked' : ''} onchange="toggleServicePriceFrom('${s.id}', this.checked)" class="accent-[#344434] w-4 h-4">
+                                <input type="checkbox" ${s.priceFrom ? 'checked' : ''} onchange="toggleServicePriceFrom('${s.id}', this.checked)" class="accent-[#354931] w-4 h-4">
                             </label>
                         </div>
                     </div>
@@ -3605,7 +3815,7 @@
             list.innerHTML = combos.map(cmb => {
                 const staffOpts = state.staff.map(st => `<option value="${st.name}" ${cmb.staffName === st.name ? 'selected' : ''}>${st.name}</option>`).join('');
                 return `
-                    <div class="p-4 rounded-2xl border-2 ${cmb.active !== false ? 'border-gold bg-cream' : 'border-gray-300 bg-gray-50 opacity-75'} space-y-2.5">
+                    <div class="p-4 rounded-2xl border-2 ${cmb.active !== false ? 'border-gold bg-cream' : 'border-gold-bronze/30 bg-cream-alt opacity-75'} space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
                             <div class="w-full space-y-1.5">
                                 <input type="text" value="${cmb.name}" onchange="updateComboField('${cmb.id}', 'name', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-gold-bronze/50 bg-white text-xs font-bold text-olive">
@@ -3639,11 +3849,11 @@
                                 </select>
                             </div>
                             <label class="inline-flex items-center space-x-1.5 font-semibold text-olive cursor-pointer">
-                                <input type="checkbox" ${cmb.priceFrom ? 'checked' : ''} onchange="updateComboField('${cmb.id}', 'priceFrom', this.checked)" class="accent-[#344434]">
+                                <input type="checkbox" ${cmb.priceFrom ? 'checked' : ''} onchange="updateComboField('${cmb.id}', 'priceFrom', this.checked)" class="accent-[#354931]">
                                 <span>"A partir de"</span>
                             </label>
-                            <label class="inline-flex items-center space-x-1.5 font-bold ${cmb.active !== false ? 'text-emerald-700' : 'text-olive/50'} cursor-pointer">
-                                <input type="checkbox" ${cmb.active !== false ? 'checked' : ''} onchange="updateComboField('${cmb.id}', 'active', this.checked)" class="accent-[#344434]">
+                            <label class="inline-flex items-center space-x-1.5 font-bold ${cmb.active !== false ? 'text-olive' : 'text-olive/50'} cursor-pointer">
+                                <input type="checkbox" ${cmb.active !== false ? 'checked' : ''} onchange="updateComboField('${cmb.id}', 'active', this.checked)" class="accent-[#354931]">
                                 <span>${cmb.active !== false ? 'Ativo no site' : 'Pausado'}</span>
                             </label>
                         </div>
@@ -3660,7 +3870,7 @@
             if (toggleEl) toggleEl.checked = Boolean(p.active);
             if (statusLabel) {
                 statusLabel.innerText = p.active ? 'Pop-up ATIVO na Tela Inicial' : 'Pop-up Desativado';
-                statusLabel.className = p.active ? 'text-xs font-bold text-emerald-700' : 'text-xs font-bold text-olive/70';
+                statusLabel.className = p.active ? 'text-xs font-bold text-olive' : 'text-xs font-bold text-olive/70';
             }
 
             const badgeInput = document.getElementById('promo-badge');
@@ -3760,7 +3970,7 @@
             const p = Object.assign({}, DEFAULT_PROMO_POPUP, state.promoPopup || {});
             if (!isPreview && !p.active) return;
 
-            document.getElementById('client-promo-badge').innerText = p.badge || '✨ Oferta Exclusiva';
+            document.getElementById('client-promo-badge').innerText = p.badge || 'Oferta Exclusiva';
             document.getElementById('client-promo-script').innerText = p.scriptTitle || 'Seu Momento de Brilhar';
             document.getElementById('client-promo-title').innerText = p.title || 'Promoção Especial Studio La Belleza';
             document.getElementById('client-promo-description').innerText = p.description || '';
@@ -3869,7 +4079,7 @@
                     const checked = (st.serviceIds || []).includes(srv.id);
                     return `
                         <label class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg border ${checked ? 'border-olive bg-cream-alt text-olive font-bold' : 'border-gold-bronze/40 bg-white text-olive/70'} text-[11px] cursor-pointer">
-                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStaffService('${st.id}', '${srv.id}')" class="accent-[#344434]">
+                            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleStaffService('${st.id}', '${srv.id}')" class="accent-[#354931]">
                             <span>${srv.name}</span>
                         </label>
                     `;
@@ -3879,7 +4089,7 @@
                     <div class="p-4 rounded-2xl border border-gold-bronze/50 bg-cream space-y-3">
                         <div class="flex items-start justify-between gap-3">
                             <div class="flex items-center space-x-3">
-                                <div class="w-14 h-14 rounded-full bg-olive text-gold-champagne border-2 border-gold flex items-center justify-center font-serif font-bold text-base shrink-0 overflow-hidden">
+                                <div class="w-14 h-14 rounded-full bg-olive text-gold-bronze border-2 border-gold flex items-center justify-center font-serif font-bold text-base shrink-0 overflow-hidden">
                                     ${hasPhoto ? `<img src="${st.photo}" alt="${st.name}" class="w-full h-full object-cover">` : initials}
                                 </div>
                                 <div class="space-y-1">
@@ -3911,7 +4121,7 @@
 
                         <div class="space-y-1.5 pt-2 border-t border-gold-bronze/30">
                             <span class="text-[10px] font-bold uppercase text-olive/70 block">Procedimentos que realiza:</span>
-                            <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto custom-scrollbar pr-1">
+                            <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto custom-scrollbar p-1">
                                 ${serviceCheckboxes}
                             </div>
                         </div>
@@ -3920,59 +4130,15 @@
             }).join('');
         }
 
-        function handleAddStaff(e) {
-            e.preventDefault();
-            const name = document.getElementById('new-staff-name').value.trim();
-            const role = document.getElementById('new-staff-role').value.trim() || 'Especialista';
-            const instagram = document.getElementById('new-staff-instagram').value.trim();
-            const urlField = document.getElementById('new-staff-photo-url').value.trim();
-            const finalPhoto = newStaffPhotoBuffer || urlField || '';
-            if (!name) return;
-
-            state.staff.push({
-                id: 'st-' + Date.now(),
-                name,
-                role,
-                instagram,
-                email: '',
-                photo: finalPhoto,
-                bio: 'Atendimento especializado no Studio La Belleza.',
-                serviceIds: []
-            });
-            saveState();
-            renderProStaff();
-            renderProCombos();
-            renderProStaffFilter();
-            renderPublicProfessionals();
-
-            newStaffPhotoBuffer = '';
-            document.getElementById('new-staff-photo-preview').innerHTML = `<i class="fa-solid fa-user"></i>`;
-            e.target.reset();
-            showToast('Profissional Adicionada', `${name} cadastrada na equipe.`);
-        }
-
         function updateStaffField(staffId, field, value) {
             const st = state.staff.find(item => item.id === staffId);
             if (!st) return;
-            st[field] = value.trim();
+            st[field] = value;
             saveState();
-            renderProStaff();
-            renderProCombos();
-            renderProStaffFilter();
             renderPublicProfessionals();
-            renderClientServices();
-            showToast('Salvo', 'Dados da profissional atualizados.');
-        }
-
-        function removeStaff(staffId) {
-            state.staff = state.staff.filter(s => s.id !== staffId);
-            saveState();
-            renderProStaff();
-            renderProCombos();
             renderProStaffFilter();
-            renderPublicProfessionals();
+            renderProCombos();
             renderClientServices();
-            showToast('Removida', 'Profissional removida da equipe.');
         }
 
         function toggleStaffService(staffId, serviceId) {
@@ -3989,82 +4155,162 @@
             renderClientServices();
         }
 
-        /* Dias, horários e senha */
+        function handleAddStaff(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-staff-name').value.trim();
+            const role = document.getElementById('new-staff-role').value.trim() || 'Especialista Studio La Belleza';
+            const instagram = document.getElementById('new-staff-instagram').value.trim();
+            const photoUrl = document.getElementById('new-staff-photo-url').value.trim();
+            if (!name) return;
+
+            const finalPhoto = newStaffPhotoBuffer || photoUrl || '';
+            state.staff.push({
+                id: 'st-' + Date.now(),
+                name,
+                role,
+                instagram,
+                email: '',
+                photo: finalPhoto,
+                bio: 'Profissional dedicada ao cuidado e bem-estar no Studio La Belleza.',
+                serviceIds: state.services.slice(0, 3).map(s => s.id)
+            });
+
+            newStaffPhotoBuffer = '';
+            e.target.reset();
+            document.getElementById('new-staff-photo-preview').innerHTML = `<i class="fa-solid fa-user"></i>`;
+
+            saveState();
+            renderProStaff();
+            renderProStaffFilter();
+            renderProCombos();
+            renderPublicProfessionals();
+            renderClientServices();
+            showToast('Profissional Adicionada', `${name} agora faz parte da equipe.`);
+        }
+
+        function removeStaff(staffId) {
+            if (state.staff.length <= 1) return;
+            state.staff = state.staff.filter(s => s.id !== staffId);
+            saveState();
+            renderProStaff();
+            renderProStaffFilter();
+            renderProCombos();
+            renderPublicProfessionals();
+            renderClientServices();
+            showToast('Removida', 'Profissional removida da equipe.');
+        }
+
+        /* Dias de atendimento, horários e senha */
         function renderProConfig() {
             const days = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-            document.getElementById('pro-weekdays-list').innerHTML = days.map((name, i) => `
-                <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-cream border border-gold-bronze/40 text-xs cursor-pointer">
-                    <span class="font-medium">${name}</span>
-                    <input type="checkbox" ${state.weekdays[i] ? 'checked' : ''} onchange="toggleWeekday(${i})" class="accent-[#344434]">
+            document.getElementById('pro-weekdays-list').innerHTML = days.map((d, idx) => `
+                <label class="flex items-center justify-between text-xs p-2 rounded-xl bg-cream border border-gold-bronze/30 cursor-pointer">
+                    <span class="font-medium text-olive">${d}</span>
+                    <input type="checkbox" ${state.weekdays[idx] ? 'checked' : ''} onchange="toggleWeekday(${idx}, this.checked)" class="w-4 h-4 accent-[#354931]">
                 </label>
             `).join('');
 
             document.getElementById('pro-slots-list').innerHTML = state.slots.map(slot => `
-                <span class="px-3 py-1 rounded-full bg-olive text-gold text-xs font-bold flex items-center space-x-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-cream border border-gold-bronze/50 text-xs font-semibold text-olive flex items-center space-x-1.5">
                     <span>${slot}</span>
-                    <button type="button" onclick="removeTimeSlot('${slot}')" class="text-white/70 hover:text-white">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                    <button type="button" onclick="removeTimeSlot('${slot}')" class="text-olive/40 hover:text-terracotta"><i class="fa-solid fa-xmark"></i></button>
                 </span>
             `).join('');
         }
 
-        function toggleWeekday(i) {
-            state.weekdays[i] = !state.weekdays[i];
+        function toggleWeekday(idx, checked) {
+            state.weekdays[idx] = checked;
             saveState();
+            renderClientAvailableSlots();
             renderPublicProfessionals();
-            showToast('Salvo', 'Dias de atendimento atualizados.');
         }
 
         function addTimeSlot() {
             const val = document.getElementById('pro-new-slot').value;
-            if (!val || state.slots.includes(val)) return;
-            state.slots.push(val);
-            state.slots.sort();
-            saveState();
-            renderProConfig();
-            renderPublicProfessionals();
-            document.getElementById('pro-new-slot').value = '';
+            if (!val) return;
+            if (!state.slots.includes(val)) {
+                state.slots.push(val);
+                state.slots.sort();
+                saveState();
+                renderProConfig();
+                renderClientAvailableSlots();
+                renderPublicProfessionals();
+            }
         }
 
         function removeTimeSlot(slot) {
             state.slots = state.slots.filter(s => s !== slot);
             saveState();
             renderProConfig();
+            renderClientAvailableSlots();
             renderPublicProfessionals();
         }
 
         function updateProPin() {
-            const val = document.getElementById('pro-new-pin').value.trim();
-            if (val.length < 4) {
+            const newPin = document.getElementById('pro-new-pin').value.trim();
+            if (newPin.length < 4) {
                 showToast('Senha Curta', 'Use pelo menos 4 caracteres.');
                 return;
             }
-            state.proPin = val;
+            state.proPin = newPin;
             saveState();
-            document.getElementById('current-pin-display').innerText = val;
+            document.getElementById('current-pin-display').innerText = newPin;
             document.getElementById('pro-new-pin').value = '';
-            showToast('Senha Atualizada', 'Nova senha salva.');
+            showToast('Senha Alterada', 'Nova senha salva com sucesso.');
         }
 
-        /* Colar, confirmação, copiar e toast */
-        async function pasteIntoField(fieldId) {
-            const el = document.getElementById(fieldId);
-            if (!el) return;
-            try {
-                if (navigator.clipboard && navigator.clipboard.readText) {
+        /* Confirmação, cópia e colagem */
+        let confirmCallback = null;
+        function openConfirmModal(title, msg, onYes) {
+            document.getElementById('confirm-modal-title').innerText = title;
+            document.getElementById('confirm-modal-msg').innerText = msg;
+            confirmCallback = onYes;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            confirmCallback = null;
+        }
+        document.getElementById('confirm-modal-yes').onclick = () => {
+            if (confirmCallback) confirmCallback();
+            closeConfirmModal();
+        };
+
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        async function pasteIntoField(inputId) {
+            const target = document.getElementById(inputId);
+            if (!target) return;
+            target.focus();
+            if (navigator.clipboard && navigator.clipboard.readText) {
+                try {
                     const txt = await navigator.clipboard.readText();
                     if (txt) {
-                        el.value = txt;
-                        el.dispatchEvent(new Event('keyup'));
-                        showToast('Colado!', 'Texto inserido no campo.');
+                        target.value = txt.trim();
+                        target.dispatchEvent(new Event('keyup'));
+                        showToast('Colado!', 'Texto inserido na busca.');
                         return;
                     }
-                }
-            } catch (e) {}
-            pasteTargetId = fieldId;
+                } catch (e) {}
+            }
+            pasteTargetId = inputId;
             document.getElementById('paste-fallback-input').value = '';
             document.getElementById('paste-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('paste-fallback-input').focus(), 80);
         }
 
         function closePasteModal() {
@@ -4074,87 +4320,37 @@
 
         function confirmPasteFallback() {
             if (!pasteTargetId) return;
-            const val = document.getElementById('paste-fallback-input').value;
-            const el = document.getElementById(pasteTargetId);
-            if (el) {
-                el.value = val;
-                el.dispatchEvent(new Event('keyup'));
-                showToast('Colado!', 'Texto inserido.');
+            const val = document.getElementById('paste-fallback-input').value.trim();
+            const target = document.getElementById(pasteTargetId);
+            if (target && val) {
+                target.value = val;
+                target.dispatchEvent(new Event('keyup'));
+                showToast('Colado!', 'Texto inserido na busca.');
             }
             closePasteModal();
         }
 
-        function openConfirmModal(title, msg, onYes) {
-            document.getElementById('confirm-modal-title').innerText = title;
-            document.getElementById('confirm-modal-msg').innerText = msg;
-            document.getElementById('confirm-modal-yes').onclick = () => {
-                closeConfirmModal();
-                onYes();
-            };
-            document.getElementById('confirm-modal').classList.remove('hidden');
-        }
-
-        function closeConfirmModal() {
-            document.getElementById('confirm-modal').classList.add('hidden');
-        }
-
-        function copyText(text) {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-        }
-
         function showToast(title, msg) {
-            const toast = document.getElementById('toast');
             document.getElementById('toast-title').innerText = title;
             document.getElementById('toast-msg').innerText = msg;
+            const toast = document.getElementById('toast');
             toast.classList.remove('translate-y-24', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            setTimeout(() => {
-                toast.classList.remove('translate-y-0', 'opacity-100');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3500);
+            }, 3400);
         }
 
-        /* Inicialização do aplicativo */
-        window.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('booking-date').min = todayISO;
-            document.getElementById('booking-date').value = tomorrowISO;
-            document.getElementById('current-pin-display').innerText = state.proPin;
+        /* Inicialização da aplicação */
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('booking-date');
+            dateInput.min = todayISO;
+            dateInput.value = todayISO;
 
-            renderSiteContent();
-            renderClientServices();
-            renderCatalogShowcase();
-            updateSelectedSummary();
-            renderClientAvailableSlots();
-            renderPublicProfessionals();
-            renderProStaffFilter();
-            renderProBookings();
-            renderProCategories();
-            renderProServices();
-            renderProCombos();
-            renderPromoPopupConfig();
-            renderProStaff();
-            renderProConfig();
             bindSecretPanelTriggers();
+            refreshAllViewsAfterSync();
+            navigateMainTab('agendar');
             initFirebaseRealtimeSync();
-
-            const bannerPromoBtn = document.getElementById('banner-promo-btn');
-            if (bannerPromoBtn) {
-                bannerPromoBtn.classList.toggle('hidden', !state.promoPopup.active);
-            }
-
-            if (state.promoPopup.active && !hasAutoShownPromoThisSession) {
-                hasAutoShownPromoThisSession = true;
-                setTimeout(() => openPromoPopupModal(false), 350);
-            }
-
-            if (window.location.hash === '#painel' || window.location.hash === '#painel-profissional') {
-                openProPinModal();
-            }
         });
     </script>
 </body>
