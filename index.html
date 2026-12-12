@@ -322,7 +322,7 @@
                                 </div>
                                 <div>
                                     <label for="client-dob" class="block text-[11px] font-bold uppercase tracking-wider text-olive/80 mb-1">Data de Nascimento * <span class="text-terracotta font-semibold normal-case">(Obrigatório)</span></label>
-                                    <input type="date" id="client-dob" required max="2026-12-08" class="w-full px-3.5 py-3 rounded-xl bg-cream border border-gold-bronze/55 text-sm focus:bg-white">
+                                    <input type="date" id="client-dob" required max="2026-12-12" class="w-full px-3.5 py-3 rounded-xl bg-cream border border-gold-bronze/55 text-sm focus:bg-white">
                                 </div>
                             </div>
                         </div>
@@ -422,7 +422,7 @@
                 <div id="catalog-showcase-container" class="space-y-6"></div>
             </section>
 
-            <!-- ABA 3: CONSULTAR MEUS AGENDAMENTOS -->
+            <!-- ABA 3: CONSULTAR MEUS AGENDAMENTOS (APENAS TELEFONE) -->
             <section id="tab-consultar" class="hidden bg-white rounded-3xl shadow-md border border-gold-bronze/40 p-5 sm:p-8 space-y-6">
                 <div class="max-w-xl mx-auto text-center space-y-3">
                     <div class="w-12 h-12 rounded-full bg-olive text-gold flex items-center justify-center mx-auto border border-gold-bronze/50">
@@ -430,10 +430,10 @@
                     </div>
                     <h2 class="text-xl sm:text-2xl font-serif font-semibold text-olive">Meus Agendamentos</h2>
                     <p class="text-xs sm:text-sm text-olive/80 leading-relaxed">
-                        Informe seu <strong>WhatsApp com DDD</strong> ou <strong>nome completo</strong> para consultar o status e os horários reservados.
+                        Informe seu <strong>WhatsApp com DDD</strong> para consultar o status e os horários reservados.
                     </p>
                     <div class="flex flex-col sm:flex-row gap-2 pt-2">
-                        <input type="text" id="search-client-query" placeholder="Ex: (11) 99999-9999 ou Maria Clara" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchClientBookings();}" class="flex-grow px-4 py-3 rounded-xl bg-cream border border-gold-bronze/55 text-sm focus:bg-white">
+                        <input type="tel" id="search-client-query" placeholder="Ex: (11) 99999-9999" oninput="maskPhone(this)" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchClientBookings();}" class="flex-grow px-4 py-3 rounded-xl bg-cream border border-gold-bronze/55 text-sm focus:bg-white">
                         <button type="button" onclick="searchClientBookings()" class="px-6 py-3 bg-olive hover:bg-olive-deep text-gold font-bold rounded-xl text-xs sm:text-sm transition-all shrink-0">
                             Buscar Horário
                         </button>
@@ -441,7 +441,7 @@
                 </div>
 
                 <div id="client-bookings-results" class="space-y-3 pt-4 border-t border-cream-alt">
-                    <p class="text-center text-xs text-olive/50 py-4">Digite seu WhatsApp ou nome acima para localizar seus horários.</p>
+                    <p class="text-center text-xs text-olive/50 py-4">Digite seu WhatsApp com DDD acima para localizar seus horários.</p>
                 </div>
             </section>
 
@@ -469,9 +469,12 @@
                     <div id="public-about-body" class="space-y-4 text-xs sm:text-sm text-olive/90 leading-relaxed whitespace-pre-line"></div>
 
                     <!-- Linha do Tempo com Fotos Integradas em Cada Marco -->
-                    <div class="relative pt-2">
-                        <div class="hidden sm:block absolute left-5 top-4 bottom-4 w-0.5 bg-gradient-to-b from-gold via-gold-bronze to-terracotta/70"></div>
-                        <div id="public-about-timeline" class="space-y-4"></div>
+                    <div class="relative pt-2 space-y-3">
+                        <h3 class="text-lg sm:text-xl font-serif font-semibold text-olive">Como tudo começou</h3>
+                        <div class="relative">
+                            <div class="hidden sm:block absolute left-5 top-4 bottom-4 w-0.5 bg-gradient-to-b from-gold via-gold-bronze to-terracotta/70"></div>
+                            <div id="public-about-timeline" class="space-y-4"></div>
+                        </div>
                     </div>
 
                     <div id="public-about-highlights" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2"></div>
@@ -695,7 +698,7 @@
                     <div class="border-b border-cream-alt pb-3">
                         <span class="px-2.5 py-0.5 rounded-full bg-terracotta text-white text-[10px] font-bold uppercase tracking-wider">Pacotes Especiais</span>
                         <h2 class="text-sm sm:text-base font-serif font-semibold text-olive mt-1">Incluir, Editar ou Retirar Combos / Pacotes</h2>
-                        <p class="text-xs text-olive/70">Crie pacotes combinados com duração no formato de relógio (base 60 min), até duas profissionais, preço promocional, valor anterior riscado e opção "A partir de".</p>
+                        <p class="text-xs text-olive/70">Crie pacotes combinados com duração no formato de relógio (base 60 min), quantas profissionais forem necessárias, preço promocional, valor anterior riscado e opção "A partir de".</p>
                     </div>
 
                     <form onsubmit="handleAddCombo(event)" class="p-4 rounded-2xl bg-cream border border-gold-bronze/50 space-y-3">
@@ -709,13 +712,14 @@
                                 <label class="block text-[11px] font-bold text-olive/80 mb-1">Duração (ex: 2h, 1h30, 90min) *</label>
                                 <input type="text" id="new-combo-duration-clock" required value="2h" placeholder="Ex: 2h, 1h30, 2h45min, 90min" class="w-full px-3 py-2 rounded-xl border border-gold-bronze/50 bg-white text-xs font-semibold">
                             </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-olive/80 mb-1">Profissional 1</label>
-                                <select id="new-combo-staff" class="w-full px-3 py-2 rounded-xl border border-gold-bronze/50 bg-white text-xs"></select>
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-bold text-olive/80 mb-1">Profissional 2 (Opcional)</label>
-                                <select id="new-combo-staff-2" class="w-full px-3 py-2 rounded-xl border border-gold-bronze/50 bg-white text-xs"></select>
+                            <div class="sm:col-span-2 lg:col-span-4 p-3 rounded-xl bg-white border border-gold-bronze/40 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <label class="block text-[11px] font-bold text-olive/80">Profissionais do Combo *</label>
+                                    <button type="button" onclick="addNewComboStaffRow()" class="px-2.5 py-1 rounded-lg bg-olive hover:bg-olive-deep text-gold text-[11px] font-bold">
+                                        + Adicionar Profissional
+                                    </button>
+                                </div>
+                                <div id="new-combo-staff-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
                             </div>
                             <div class="sm:col-span-2">
                                 <label class="block text-[11px] font-bold text-olive/80 mb-1">Procedimentos Inclusos *</label>
@@ -789,13 +793,14 @@
                             <input type="text" id="promo-cta-text" placeholder="Ex: Quero Aproveitar Essa Oferta" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-bronze/50 bg-cream text-xs font-bold">
                         </div>
 
-                        <div>
-                            <label class="block text-[11px] font-bold text-olive/80 mb-1">Profissional 1 da Promoção (Opcional)</label>
-                            <select id="promo-staff-1" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-bronze/50 bg-cream text-xs"></select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-olive/80 mb-1">Profissional 2 da Promoção (Opcional)</label>
-                            <select id="promo-staff-2" class="w-full px-3.5 py-2.5 rounded-xl border border-gold-bronze/50 bg-cream text-xs"></select>
+                        <div class="sm:col-span-2 p-3.5 rounded-2xl bg-cream border border-gold-bronze/40 space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold text-olive/80">Profissionais da Promoção (Opcional)</span>
+                                <button type="button" onclick="addPromoStaffRow()" class="px-2.5 py-1 rounded-lg bg-olive hover:bg-olive-deep text-gold text-[11px] font-bold">
+                                    + Adicionar Profissional
+                                </button>
+                            </div>
+                            <div id="promo-staff-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
                         </div>
 
                         <div>
@@ -892,7 +897,7 @@
                 <div class="bg-white p-5 rounded-3xl shadow-sm border border-gold-bronze/40 space-y-5">
                     <div>
                         <h2 class="text-sm sm:text-base font-serif font-semibold text-olive">Equipe, Fotos &amp; Especialidades</h2>
-                        <p class="text-xs text-olive/70">Edite nomes, fotos, especialidades, bios e quais procedimentos cada profissional realiza.</p>
+                        <p class="text-xs text-olive/70">Edite nomes, fotos, especialidades, bios, dias/horários de atendimento e procedimentos de cada profissional.</p>
                     </div>
 
                     <div id="pro-staff-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -1395,6 +1400,9 @@
             { id: 'd4', name: 'Axila', category: 'Depilação', duration: 30, price: 30, priceFrom: false }
         ];
 
+        const DEFAULT_SLOTS = ['09:00', '09:30', '10:00', '10:30', '11:00', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00'];
+        const DEFAULT_WEEKDAYS = { 0: false, 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
+
         const DEFAULT_STAFF = [
             {
                 id: 'st-paula',
@@ -1404,7 +1412,9 @@
                 email: '',
                 photo: '',
                 bio: 'Especialista dedicada a realçar a beleza natural com técnicas personalizadas de cabelo, sobrancelhas e cílios.',
-                serviceIds: ['c1', 'c2', 'c3', 'c4', 'sb1', 'sb2', 'cl1', 'cl2']
+                serviceIds: ['c1', 'c2', 'c3', 'c4', 'sb1', 'sb2', 'cl1', 'cl2'],
+                workingDays: { ...DEFAULT_WEEKDAYS },
+                workingSlots: [...DEFAULT_SLOTS]
             },
             {
                 id: 'st-giseli',
@@ -1414,7 +1424,9 @@
                 email: '',
                 photo: '',
                 bio: 'Cuidado minucioso com unhas tradicionais e alongamentos com acabamento natural e biossegurança.',
-                serviceIds: ['u1', 'u2', 'u3', 'u4', 'u5']
+                serviceIds: ['u1', 'u2', 'u3', 'u4', 'u5'],
+                workingDays: { ...DEFAULT_WEEKDAYS },
+                workingSlots: [...DEFAULT_SLOTS]
             },
             {
                 id: 'st-vania',
@@ -1424,7 +1436,9 @@
                 email: '',
                 photo: '',
                 bio: 'Atendimento acolhedor e técnico focado em conforto, suavidade e bem-estar.',
-                serviceIds: ['d1', 'd2', 'd3', 'd4']
+                serviceIds: ['d1', 'd2', 'd3', 'd4'],
+                workingDays: { ...DEFAULT_WEEKDAYS },
+                workingSlots: [...DEFAULT_SLOTS]
             }
         ];
 
@@ -1492,6 +1506,7 @@
                 price: 169.90,
                 oldPrice: 190.00,
                 priceFrom: false,
+                staffNames: ['Paula'],
                 staffName: 'Paula',
                 staffName2: '',
                 active: true
@@ -1505,6 +1520,7 @@
             title: 'Combo Olhar Perfeito com Condição Especial',
             description: 'Garanta Design de Sobrancelhas + Extensão de Cílios com valor promocional exclusivo para agendamentos pelo site. Vagas limitadas!',
             linkedItemId: 'cmb-1',
+            linkedStaffList: [],
             linkedStaff1: '',
             linkedStaff2: '',
             priceText: 'Por apenas R$ 169,90',
@@ -1512,9 +1528,6 @@
             ctaText: 'Quero Aproveitar Essa Oferta',
             image: ''
         };
-
-        const DEFAULT_SLOTS = ['09:00', '09:30', '10:00', '10:30', '11:00', '13:00', '13:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00'];
-        const DEFAULT_WEEKDAYS = { 0: false, 1: true, 2: true, 3: true, 4: true, 5: true, 6: true };
 
         const todayISO = new Date().toISOString().split('T')[0];
         const tomorrowISO = new Date(Date.now() + 86400000).toISOString().split('T')[0];
@@ -1554,13 +1567,51 @@
             ? storedCategories
             : Array.from(new Set([...DEFAULT_CATEGORIES, ...initialServices.map(s => s.category).filter(Boolean)]));
 
+        function normalizeComboStaffList(c) {
+            if (Array.isArray(c.staffNames) && c.staffNames.length > 0) {
+                return Array.from(new Set(c.staffNames.map(n => String(n || '').trim()).filter(Boolean)));
+            }
+            return Array.from(new Set([c.staffName, c.staffName2].map(n => String(n || '').trim()).filter(Boolean)));
+        }
+
+        function normalizePromoStaffList(p) {
+            if (Array.isArray(p.linkedStaffList)) {
+                return Array.from(new Set(p.linkedStaffList.map(n => String(n || '').trim()).filter(Boolean)));
+            }
+            return Array.from(new Set([p.linkedStaff1, p.linkedStaff2].map(n => String(n || '').trim()).filter(Boolean)));
+        }
+
+        const storedSlots = JSON.parse(localStorage.getItem('slb_v12_slots') || 'null') || DEFAULT_SLOTS;
+        const storedWeekdays = Object.assign({}, DEFAULT_WEEKDAYS, JSON.parse(localStorage.getItem('slb_v12_weekdays') || '{}'));
+
+        const storedStaffRaw = JSON.parse(localStorage.getItem('slb_v12_staff') || 'null') || DEFAULT_STAFF;
+        const initialStaff = storedStaffRaw.map(st => ({
+            ...st,
+            serviceIds: Array.isArray(st.serviceIds) ? st.serviceIds : [],
+            workingDays: Object.assign({}, storedWeekdays, st.workingDays || {}),
+            workingSlots: Array.isArray(st.workingSlots) && st.workingSlots.length > 0 ? [...st.workingSlots].sort() : [...storedSlots].sort()
+        }));
+
         const storedCombos = JSON.parse(localStorage.getItem('slb_v12_combos') || 'null');
         const initialCombos = Array.isArray(storedCombos)
-            ? storedCombos.map(c => ({ ...c, staffName2: c.staffName2 || '', priceFrom: Boolean(c.priceFrom), active: c.active !== false }))
+            ? storedCombos.map(c => {
+                const sNames = normalizeComboStaffList(c);
+                return {
+                    ...c,
+                    staffNames: sNames,
+                    staffName: sNames[0] || '',
+                    staffName2: sNames[1] || '',
+                    priceFrom: Boolean(c.priceFrom),
+                    active: c.active !== false
+                };
+            })
             : DEFAULT_COMBOS;
 
         const storedPromo = JSON.parse(localStorage.getItem('slb_v12_promo') || 'null');
         const initialPromo = Object.assign({}, DEFAULT_PROMO_POPUP, storedPromo || {});
+        initialPromo.linkedStaffList = normalizePromoStaffList(initialPromo);
+        initialPromo.linkedStaff1 = initialPromo.linkedStaffList[0] || '';
+        initialPromo.linkedStaff2 = initialPromo.linkedStaffList[1] || '';
 
         const storedDeletedIds = JSON.parse(localStorage.getItem('slb_v12_deleted_bookings') || '[]');
         let deletedBookingIds = new Set(Array.isArray(storedDeletedIds) ? storedDeletedIds.map(String) : []);
@@ -1574,10 +1625,10 @@
             services: initialServices,
             combos: initialCombos,
             promoPopup: initialPromo,
-            staff: JSON.parse(localStorage.getItem('slb_v12_staff') || 'null') || DEFAULT_STAFF,
+            staff: initialStaff,
             siteContent: Object.assign({}, DEFAULT_SITE_CONTENT, storedSite),
-            slots: JSON.parse(localStorage.getItem('slb_v12_slots') || 'null') || DEFAULT_SLOTS,
-            weekdays: Object.assign({}, DEFAULT_WEEKDAYS, JSON.parse(localStorage.getItem('slb_v12_weekdays') || '{}')),
+            slots: storedSlots,
+            weekdays: storedWeekdays,
             bookings: initialBookings,
             proPin: localStorage.getItem('slb_v12_pin') || '7017'
         };
@@ -1901,17 +1952,40 @@
                 ...s,
                 priceFrom: Boolean(s.priceFrom)
             }));
-            const loadedCombos = normalizeArrayField(raw.combos, DEFAULT_COMBOS).map(c => ({
-                ...c,
-                staffName2: c.staffName2 || '',
-                priceFrom: Boolean(c.priceFrom),
-                active: c.active !== false
-            }));
+            const loadedCombos = normalizeArrayField(raw.combos, DEFAULT_COMBOS).map(c => {
+                const sNames = normalizeComboStaffList({
+                    ...c,
+                    staffNames: normalizeArrayField(c.staffNames, null)
+                });
+                return {
+                    ...c,
+                    staffNames: sNames,
+                    staffName: sNames[0] || '',
+                    staffName2: sNames[1] || '',
+                    priceFrom: Boolean(c.priceFrom),
+                    active: c.active !== false
+                };
+            });
             const mergedPromo = Object.assign({}, DEFAULT_PROMO_POPUP, raw.promoPopup || {});
-            const staffArr = normalizeArrayField(raw.equipe || raw.staff, DEFAULT_STAFF).map(st => ({
-                ...st,
-                serviceIds: normalizeArrayField(st.serviceIds, [])
-            }));
+            mergedPromo.linkedStaffList = normalizePromoStaffList({
+                ...mergedPromo,
+                linkedStaffList: normalizeArrayField(mergedPromo.linkedStaffList, null)
+            });
+            mergedPromo.linkedStaff1 = mergedPromo.linkedStaffList[0] || '';
+            mergedPromo.linkedStaff2 = mergedPromo.linkedStaffList[1] || '';
+
+            const globalSlots = normalizeArrayField(raw.horarios || raw.slots, DEFAULT_SLOTS);
+            const globalWeekdays = Object.assign({}, DEFAULT_WEEKDAYS, raw.diasAtendimento || raw.weekdays || {});
+
+            const staffArr = normalizeArrayField(raw.equipe || raw.staff, DEFAULT_STAFF).map(st => {
+                const stSlots = normalizeArrayField(st.workingSlots, null);
+                return {
+                    ...st,
+                    serviceIds: normalizeArrayField(st.serviceIds, []),
+                    workingDays: Object.assign({}, globalWeekdays, st.workingDays || {}),
+                    workingSlots: stSlots && stSlots.length > 0 ? [...stSlots].sort() : [...globalSlots].sort()
+                };
+            });
             const bookingsArr = normalizeArrayField(raw.agendamentos || raw.bookings, DEFAULT_BOOKINGS)
                 .map(b => ({
                     ...b,
@@ -1952,8 +2026,8 @@
                 promoPopup: mergedPromo,
                 staff: staffArr,
                 siteContent: mergedSite,
-                slots: normalizeArrayField(raw.horarios || raw.slots, DEFAULT_SLOTS),
-                weekdays: Object.assign({}, DEFAULT_WEEKDAYS, raw.diasAtendimento || raw.weekdays || {}),
+                slots: globalSlots,
+                weekdays: globalWeekdays,
                 bookings: bookingsArr,
                 proPin: raw.proPin || state.proPin || '7017'
             };
@@ -2489,7 +2563,7 @@
                     const isTop = m.photoPosition === 'top' || m.photoPosition === 'above';
 
                     const photoBlockHtml = hasPhoto ? `
-                        <figure class="rounded-2xl overflow-hidden ${isFinal ? 'border-2 border-gold bg-white shadow-md' : 'border border-gold-bronze/45 bg-white shadow-sm'} p-2 space-y-1.5">
+                        <figure class="rounded-2xl overflow-hidden ${isFinal ? 'border-2 border-gold bg-white shadow-md' : 'border border-gold-bronze/45 bg-white shadow-sm'} p-2">
                             <div class="relative overflow-hidden rounded-xl">
                                 <img src="${m.photo}"
                                      alt="${m.period || 'Marco do Studio'} — Studio La Belleza"
@@ -2501,10 +2575,6 @@
                                     </span>
                                 ` : ''}
                             </div>
-                            <figcaption class="px-1 text-[11px] ${isFinal ? 'font-bold text-olive flex items-center justify-between' : 'text-olive/75 flex items-center justify-between'}">
-                                <span>${isFinal ? 'Espaço hoje — Destaque' : (m.period || 'Registro do marco')}</span>
-                                <span class="text-[10px] uppercase tracking-wider ${isFinal ? 'text-terracotta' : 'text-olive/60'}">${isTop ? 'Acima do texto' : 'Abaixo do texto'}</span>
-                            </figcaption>
                         </figure>
                     ` : '';
 
@@ -2790,7 +2860,7 @@
                             ${activeCombos.map(cmb => {
                                 const priceStr = formatPriceLabel(cmb.price, cmb.priceFrom);
                                 const oldPriceStr = Number(cmb.oldPrice || 0) > 0 ? `R$ ${Number(cmb.oldPrice).toFixed(2).replace('.', ',')}` : '';
-                                const pros = [cmb.staffName, cmb.staffName2].filter(Boolean);
+                                const pros = normalizeComboStaffList(cmb);
                                 return `
                                     <div class="p-4 rounded-2xl bg-cream border border-gold-bronze/55 flex flex-col justify-between gap-3">
                                         <div class="space-y-1.5">
@@ -2866,15 +2936,20 @@
         function renderPublicProfessionals() {
             const grid = document.getElementById('public-professionals-grid');
             const dayLabels = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-            const activeDays = dayLabels.filter((_, i) => state.weekdays[i]).join(', ');
-            const firstSlot = state.slots[0] || '09:00';
-            const lastSlot = state.slots[state.slots.length - 1] || '18:00';
 
             grid.innerHTML = state.staff.map(st => {
                 const initials = getInitials(st.name);
                 const hasPhoto = Boolean(st.photo && st.photo.trim());
                 const igHandle = st.instagram ? (st.instagram.startsWith('@') ? st.instagram : `@${st.instagram}`) : '';
                 const igUrl = igHandle ? `https://instagram.com/${igHandle.replace('@', '')}` : '';
+                const stDays = st.workingDays || state.weekdays;
+                const stSlots = (Array.isArray(st.workingSlots) && st.workingSlots.length > 0 ? st.workingSlots : state.slots).slice().sort();
+                const activeDays = dayLabels.filter((_, i) => stDays[i]).join(', ');
+                const firstSlot = stSlots[0] || '09:00';
+                const lastSlot = stSlots[stSlots.length - 1] || '18:00';
+                const scheduleText = (activeDays && stSlots.length > 0)
+                    ? `${activeDays} • ${firstSlot} às ${lastSlot}`
+                    : 'Sob consulta';
 
                 const avatarHtml = hasPhoto
                     ? `
@@ -2916,7 +2991,7 @@
                         <div class="space-y-2.5 pt-3 border-t border-cream-alt">
                             <div class="flex items-center justify-center space-x-1.5 text-[11px] text-olive/75 bg-cream px-2.5 py-1.5 rounded-xl border border-gold-bronze/30">
                                 <i class="fa-regular fa-clock text-gold"></i>
-                                <span>${activeDays ? `${activeDays} • ${firstSlot} às ${lastSlot}` : 'Sob consulta'}</span>
+                                <span>${scheduleText}</span>
                             </div>
 
                             <button type="button" onclick="navigateMainTab('agendar')" class="w-full py-2.5 rounded-xl bg-olive hover:bg-olive-deep text-gold text-xs font-bold transition-colors flex items-center justify-center space-x-1.5">
@@ -2982,7 +3057,7 @@
         function resolveItemStaffList(itemId, staffLabelOverride = '') {
             const combo = (state.combos || []).find(c => c.id === itemId);
             if (combo) {
-                const fromCombo = [combo.staffName, combo.staffName2].map(n => String(n || '').trim()).filter(Boolean);
+                const fromCombo = normalizeComboStaffList(combo);
                 const fromOverride = splitStaffNames(staffLabelOverride);
                 const combined = fromOverride.length > 0 ? fromOverride : fromCombo;
                 return Array.from(new Set(combined));
@@ -3018,7 +3093,7 @@
                     const checked = Boolean(selectedServiceStaffMap[cmb.id]);
                     const priceStr = formatPriceLabel(cmb.price, cmb.priceFrom);
                     const oldPriceStr = Number(cmb.oldPrice || 0) > 0 ? `R$ ${Number(cmb.oldPrice).toFixed(2).replace('.', ',')}` : '';
-                    const pros = [cmb.staffName, cmb.staffName2].filter(Boolean);
+                    const pros = normalizeComboStaffList(cmb);
 
                     comboHtml += `
                         <label class="p-3.5 rounded-2xl bg-white border-2 ${checked ? 'border-olive shadow-md' : 'border-gold-bronze/45'} transition-all cursor-pointer flex flex-col justify-between gap-2">
@@ -3261,10 +3336,26 @@
         }
 
         function isPlanAvailableOnDate(dateVal, segments) {
+            const dow = new Date(dateVal + 'T00:00:00').getDay();
             const dayBookings = state.bookings.filter(b => b.date === dateVal && b.status !== 'cancelado');
+
             for (const seg of segments) {
                 const segStaffList = splitStaffNames(seg.staffNames && seg.staffNames.length ? seg.staffNames : seg.staffName);
+                const segStartStr = minutesToTime(seg.startMin);
+
                 for (const targetPro of segStaffList) {
+                    const staffObj = state.staff.find(st => st.name.toLowerCase() === targetPro.toLowerCase());
+                    if (staffObj) {
+                        const stDays = staffObj.workingDays || state.weekdays;
+                        if (!stDays[dow]) {
+                            return false;
+                        }
+                        const stSlots = Array.isArray(staffObj.workingSlots) ? staffObj.workingSlots : state.slots;
+                        if (!stSlots.includes(segStartStr)) {
+                            return false;
+                        }
+                    }
+
                     for (const b of dayBookings) {
                         const existingSegs = b.segments || [];
                         for (const ex of existingSegs) {
@@ -3424,23 +3515,22 @@
         }
 
         function searchClientBookings() {
-            const q = document.getElementById('search-client-query').value.trim().toLowerCase();
+            const q = document.getElementById('search-client-query').value.trim();
             const qDigits = q.replace(/\D/g, '');
             const container = document.getElementById('client-bookings-results');
 
-            if (!q) {
-                showToast('Campo Vazio', 'Informe seu WhatsApp com DDD ou nome.');
+            if (qDigits.length < 8) {
+                showToast('Campo Vazio', 'Informe seu WhatsApp com DDD.');
                 return;
             }
 
             const matches = state.bookings.filter(b => {
-                const nameMatch = b.clientName.toLowerCase().includes(q);
-                const phoneMatch = qDigits.length >= 4 && b.phone.replace(/\D/g, '').includes(qDigits);
-                return nameMatch || phoneMatch;
+                const bDigits = String(b.phone || '').replace(/\D/g, '');
+                return bDigits.length >= 8 && bDigits.includes(qDigits);
             });
 
             if (matches.length === 0) {
-                container.innerHTML = `<p class="text-center text-xs text-olive/60 py-4">Nenhum agendamento encontrado para os dados informados.</p>`;
+                container.innerHTML = `<p class="text-center text-xs text-olive/60 py-4">Nenhum agendamento encontrado para este telefone.</p>`;
                 return;
             }
 
@@ -3871,8 +3961,43 @@
         }
 
         /* =================================================================== */
-        /* EDITADO: COMBOS / PACOTES (SUPORTE A ATÉ DUAS PROFISSIONAIS)       */
+        /* EDITADO: COMBOS / PACOTES (SUPORTE A MÚLTIPLAS PROFISSIONAIS)       */
         /* =================================================================== */
+        function buildStaffSelectOptions(selectedName = '') {
+            return state.staff.map(st => `<option value="${st.name}" ${st.name === selectedName ? 'selected' : ''}>${st.name}</option>`).join('');
+        }
+
+        function addNewComboStaffRow(preselectedName = '') {
+            const listEl = document.getElementById('new-combo-staff-list');
+            if (!listEl) return;
+            const currentCount = listEl.querySelectorAll('.new-combo-staff-row').length;
+            const defaultName = preselectedName || (state.staff[currentCount] ? state.staff[currentCount].name : (state.staff[0] ? state.staff[0].name : ''));
+
+            const row = document.createElement('div');
+            row.className = 'new-combo-staff-row flex items-center gap-1.5 bg-cream px-2.5 py-1.5 rounded-xl border border-gold-bronze/45';
+            row.innerHTML = `
+                <span class="text-[10px] font-bold text-terracotta shrink-0">Prof.</span>
+                <select class="new-combo-staff-select flex-1 bg-white px-2 py-1 rounded-lg border border-gold-bronze/50 text-xs font-bold text-olive">
+                    ${buildStaffSelectOptions(defaultName)}
+                </select>
+                <button type="button" onclick="removeNewComboStaffRow(this)" class="text-olive/50 hover:text-terracotta p-1 shrink-0" title="Remover profissional">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+            listEl.appendChild(row);
+        }
+
+        function removeNewComboStaffRow(btn) {
+            const listEl = document.getElementById('new-combo-staff-list');
+            if (!listEl) return;
+            if (listEl.querySelectorAll('.new-combo-staff-row').length <= 1) {
+                showToast('Atenção', 'O combo precisa ter pelo menos 1 profissional.');
+                return;
+            }
+            const row = btn.closest('.new-combo-staff-row');
+            if (row) row.remove();
+        }
+
         function handleAddCombo(e) {
             e.preventDefault();
             const name = document.getElementById('new-combo-name').value.trim();
@@ -3881,10 +4006,15 @@
             const duration = parseClockDurationMinutes(clockInput);
             const price = parseFloat(document.getElementById('new-combo-price').value || '0');
             const oldPrice = parseFloat(document.getElementById('new-combo-old-price').value || '0');
-            const staffName = document.getElementById('new-combo-staff').value || (state.staff[0] ? state.staff[0].name : 'Paula');
-            const rawStaff2 = document.getElementById('new-combo-staff-2').value || '';
-            const staffName2 = rawStaff2 && rawStaff2 !== staffName ? rawStaff2 : '';
             const priceFrom = document.getElementById('new-combo-price-from').checked;
+
+            const selectedPros = Array.from(document.querySelectorAll('#new-combo-staff-list .new-combo-staff-select'))
+                .map(sel => sel.value.trim())
+                .filter(Boolean);
+            const staffNames = Array.from(new Set(selectedPros));
+            if (staffNames.length === 0 && state.staff[0]) {
+                staffNames.push(state.staff[0].name);
+            }
 
             if (!name || duration <= 0) {
                 showToast('Duração Inválida', 'Informe uma duração como 2h, 1h30, 2h45min ou 90min.');
@@ -3900,8 +4030,9 @@
                 price,
                 oldPrice,
                 priceFrom,
-                staffName,
-                staffName2,
+                staffNames,
+                staffName: staffNames[0] || '',
+                staffName2: staffNames[1] || '',
                 active: true
             });
 
@@ -3912,7 +4043,65 @@
             renderCatalogShowcase();
             e.target.reset();
             document.getElementById('new-combo-duration-clock').value = '2h';
+            const listEl = document.getElementById('new-combo-staff-list');
+            if (listEl) {
+                listEl.innerHTML = '';
+                addNewComboStaffRow();
+            }
             showToast('Combo Adicionado!', `${name} publicado no catálogo.`);
+        }
+
+        function addComboStaffMember(comboId) {
+            const cmb = (state.combos || []).find(c => c.id === comboId);
+            if (!cmb) return;
+            const current = normalizeComboStaffList(cmb);
+            const nextStaff = state.staff.find(st => !current.includes(st.name)) || state.staff[0];
+            if (!nextStaff) return;
+            current.push(nextStaff.name);
+            cmb.staffNames = current;
+            cmb.staffName = current[0] || '';
+            cmb.staffName2 = current[1] || '';
+            saveState();
+            renderProCombos();
+            renderClientServices();
+            renderCatalogShowcase();
+            updateSelectedSummary();
+        }
+
+        function updateComboStaffMember(comboId, idx, newName) {
+            const cmb = (state.combos || []).find(c => c.id === comboId);
+            if (!cmb) return;
+            const current = normalizeComboStaffList(cmb);
+            current[idx] = String(newName || '').trim();
+            const deduped = Array.from(new Set(current.filter(Boolean)));
+            cmb.staffNames = deduped;
+            cmb.staffName = deduped[0] || '';
+            cmb.staffName2 = deduped[1] || '';
+            saveState();
+            renderProCombos();
+            renderClientServices();
+            renderCatalogShowcase();
+            updateSelectedSummary();
+            showToast('Profissionais Atualizadas', `${cmb.name} salvo.`);
+        }
+
+        function removeComboStaffMember(comboId, idx) {
+            const cmb = (state.combos || []).find(c => c.id === comboId);
+            if (!cmb) return;
+            const current = normalizeComboStaffList(cmb);
+            if (current.length <= 1) {
+                showToast('Atenção', 'O combo precisa ter pelo menos 1 profissional.');
+                return;
+            }
+            current.splice(idx, 1);
+            cmb.staffNames = current;
+            cmb.staffName = current[0] || '';
+            cmb.staffName2 = current[1] || '';
+            saveState();
+            renderProCombos();
+            renderClientServices();
+            renderCatalogShowcase();
+            updateSelectedSummary();
         }
 
         function updateComboField(id, field, value) {
@@ -3936,12 +4125,6 @@
                 }
             } else {
                 cmb[field] = String(value).trim();
-                if (field === 'staffName' && cmb.staffName2 === cmb.staffName) {
-                    cmb.staffName2 = '';
-                }
-                if (field === 'staffName2' && cmb.staffName2 === cmb.staffName) {
-                    cmb.staffName2 = '';
-                }
             }
 
             saveState();
@@ -3966,14 +4149,14 @@
         }
 
         function renderProCombos() {
-            const staffSelect1 = document.getElementById('new-combo-staff');
-            const staffSelect2 = document.getElementById('new-combo-staff-2');
-            if (staffSelect1) {
-                staffSelect1.innerHTML = state.staff.map(st => `<option value="${st.name}">${st.name}</option>`).join('');
-            }
-            if (staffSelect2) {
-                staffSelect2.innerHTML = '<option value="">Nenhuma (apenas 1)</option>' +
-                    state.staff.map(st => `<option value="${st.name}">${st.name}</option>`).join('');
+            const newComboStaffList = document.getElementById('new-combo-staff-list');
+            if (newComboStaffList && newComboStaffList.children.length === 0) {
+                addNewComboStaffRow();
+            } else if (newComboStaffList) {
+                newComboStaffList.querySelectorAll('.new-combo-staff-select').forEach(sel => {
+                    const prev = sel.value;
+                    sel.innerHTML = buildStaffSelectOptions(prev);
+                });
             }
 
             const list = document.getElementById('pro-combos-list');
@@ -3986,9 +4169,23 @@
             }
 
             list.innerHTML = combos.map(cmb => {
-                const staffOpts1 = state.staff.map(st => `<option value="${st.name}" ${cmb.staffName === st.name ? 'selected' : ''}>${st.name}</option>`).join('');
-                const staffOpts2 = '<option value="">Nenhuma</option>' +
-                    state.staff.map(st => `<option value="${st.name}" ${(cmb.staffName2 || '') === st.name ? 'selected' : ''}>${st.name}</option>`).join('');
+                const pros = normalizeComboStaffList(cmb);
+                const effectivePros = pros.length > 0 ? pros : [state.staff[0] ? state.staff[0].name : ''];
+
+                const prosRowsHtml = effectivePros.map((proName, idx) => `
+                    <div class="flex items-center gap-1.5 bg-white px-2 py-1 rounded-lg border border-gold-bronze/45">
+                        <span class="text-[10px] font-bold text-terracotta shrink-0">Prof. ${idx + 1}:</span>
+                        <select onchange="updateComboStaffMember('${cmb.id}', ${idx}, this.value)" class="flex-1 bg-cream px-2 py-0.5 rounded border border-gold-bronze/40 text-[11px] font-bold text-olive">
+                            ${buildStaffSelectOptions(proName)}
+                        </select>
+                        ${effectivePros.length > 1 ? `
+                            <button type="button" onclick="removeComboStaffMember('${cmb.id}', ${idx})" class="text-olive/50 hover:text-terracotta px-1" title="Remover profissional">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                `).join('');
+
                 return `
                     <div class="p-4 rounded-2xl border-2 ${cmb.active !== false ? 'border-gold bg-cream' : 'border-gold-bronze/30 bg-cream-alt opacity-75'} space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
@@ -4016,21 +4213,19 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <div class="flex items-center space-x-1">
-                                    <span class="text-olive/70">Prof. 1:</span>
-                                    <select onchange="updateComboField('${cmb.id}', 'staffName', this.value)" class="px-2 py-1 rounded-lg border border-gold-bronze/50 bg-white text-[11px] font-bold text-olive">
-                                        ${staffOpts1}
-                                    </select>
-                                </div>
-                                <div class="flex items-center space-x-1">
-                                    <span class="text-olive/70">Prof. 2:</span>
-                                    <select onchange="updateComboField('${cmb.id}', 'staffName2', this.value)" class="px-2 py-1 rounded-lg border border-gold-bronze/50 bg-white text-[11px] font-bold text-olive">
-                                        ${staffOpts2}
-                                    </select>
-                                </div>
+                        <div class="space-y-1.5 pt-1 text-[11px]">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold uppercase text-olive/70">Profissionais Envolvidas (${effectivePros.length})</span>
+                                <button type="button" onclick="addComboStaffMember('${cmb.id}')" class="px-2 py-0.5 rounded-lg bg-olive hover:bg-olive-deep text-gold text-[10px] font-bold">
+                                    + Profissional
+                                </button>
                             </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                ${prosRowsHtml}
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
                             <label class="inline-flex items-center space-x-1.5 font-semibold text-olive cursor-pointer">
                                 <input type="checkbox" ${cmb.priceFrom ? 'checked' : ''} onchange="updateComboField('${cmb.id}', 'priceFrom', this.checked)" class="accent-[#354931]">
                                 <span>"A partir de"</span>
@@ -4046,8 +4241,50 @@
         }
 
         /* =================================================================== */
-        /* EDITADO: POP-UP PROMOCIONAL (SUPORTE A ATÉ DUAS PROFISSIONAIS)      */
+        /* EDITADO: POP-UP PROMOCIONAL (SUPORTE A MÚLTIPLAS PROFISSIONAIS)     */
         /* =================================================================== */
+        function renderPromoStaffList(staffArray) {
+            const container = document.getElementById('promo-staff-list');
+            if (!container) return;
+            const list = Array.isArray(staffArray) ? staffArray : [];
+
+            if (list.length === 0) {
+                container.innerHTML = `<p class="text-[11px] text-olive/60 italic col-span-full">Nenhuma profissional específica vinculada.</p>`;
+                return;
+            }
+
+            container.innerHTML = list.map((proName, idx) => `
+                <div class="promo-staff-row flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-gold-bronze/50">
+                    <span class="text-[10px] font-bold text-terracotta shrink-0">Prof. ${idx + 1}</span>
+                    <select class="promo-staff-select flex-1 bg-cream px-2 py-1 rounded-lg border border-gold-bronze/40 text-xs font-bold text-olive">
+                        ${buildStaffSelectOptions(proName)}
+                    </select>
+                    <button type="button" onclick="removePromoStaffRow(this)" class="text-olive/50 hover:text-terracotta p-1 shrink-0" title="Remover profissional">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addPromoStaffRow(preselectedName = '') {
+            const container = document.getElementById('promo-staff-list');
+            if (!container) return;
+            const currentSelected = Array.from(container.querySelectorAll('.promo-staff-select')).map(s => s.value);
+            const nextStaff = preselectedName || (state.staff.find(st => !currentSelected.includes(st.name))?.name) || (state.staff[0]?.name || '');
+            if (!nextStaff) return;
+            currentSelected.push(nextStaff);
+            renderPromoStaffList(currentSelected);
+        }
+
+        function removePromoStaffRow(btn) {
+            const row = btn.closest('.promo-staff-row');
+            if (row) row.remove();
+            const container = document.getElementById('promo-staff-list');
+            if (container && container.querySelectorAll('.promo-staff-row').length === 0) {
+                renderPromoStaffList([]);
+            }
+        }
+
         function renderPromoPopupConfig() {
             const p = Object.assign({}, DEFAULT_PROMO_POPUP, state.promoPopup || {});
             const toggleEl = document.getElementById('promo-active-toggle');
@@ -4075,18 +4312,8 @@
             linkedSel.innerHTML = `<option value="">Nenhum (apenas fechar e abrir agendamento)</option>${comboOpts}${srvOpts}`;
             linkedSel.value = p.linkedItemId || '';
 
-            const staff1Sel = document.getElementById('promo-staff-1');
-            const staff2Sel = document.getElementById('promo-staff-2');
-            if (staff1Sel) {
-                staff1Sel.innerHTML = '<option value="">Padrão / Qualquer disponível</option>' +
-                    state.staff.map(st => `<option value="${st.name}">${st.name}</option>`).join('');
-                staff1Sel.value = p.linkedStaff1 || '';
-            }
-            if (staff2Sel) {
-                staff2Sel.innerHTML = '<option value="">Nenhuma segunda profissional</option>' +
-                    state.staff.map(st => `<option value="${st.name}">${st.name}</option>`).join('');
-                staff2Sel.value = p.linkedStaff2 || '';
-            }
+            const promoPros = normalizePromoStaffList(p);
+            renderPromoStaffList(promoPros);
 
             const prevBox = document.getElementById('promo-photo-preview-box');
             const prevImg = document.getElementById('promo-photo-preview');
@@ -4106,7 +4333,7 @@
         }
 
         function quickTogglePromoPopup(isActive) {
-            state.promoPopup.active = Boolean(isActive);
+            state.promoPopup = Object.assign({}, DEFAULT_PROMO_POPUP, state.promoPopup || {}, { active: Boolean(isActive) });
             saveState();
             renderPromoPopupConfig();
             const bannerPromoBtn = document.getElementById('banner-promo-btn');
@@ -4114,36 +4341,42 @@
                 bannerPromoBtn.classList.toggle('hidden', !state.promoPopup.active);
             }
             showToast(
-                isActive ? 'Pop-up de Promoção Ativado!' : 'Pop-up Desativado',
-                isActive ? 'As clientes verão a oferta ao entrar na página inicial.' : 'A janela promocional foi ocultada.'
+                state.promoPopup.active ? 'Pop-up Promocional Ativado' : 'Pop-up Promocional Desativado',
+                state.promoPopup.active ? 'Ele será exibido na tela inicial.' : 'Ele não será exibido automaticamente.'
             );
         }
 
         function handlePromoPhotoFile(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            compressImageFile(file, 800, (compressedDataUrl) => {
-                state.promoPopup.image = compressedDataUrl;
+            compressImageFile(file, 800, (compressed) => {
+                state.promoPopup.image = compressed;
+                saveState();
                 renderPromoPopupConfig();
-                showToast('Imagem Carregada', 'Clique em "Salvar Promoção" para publicar.');
+                showToast('Foto da Promoção Carregada', 'Imagem salva.');
             });
         }
 
-        function updatePromoPhotoUrl(urlVal) {
-            state.promoPopup.image = (urlVal || '').trim();
+        function updatePromoPhotoUrl(url) {
+            state.promoPopup.image = (url || '').trim();
+            saveState();
             renderPromoPopupConfig();
         }
 
         function removePromoPhoto() {
             state.promoPopup.image = '';
+            saveState();
             renderPromoPopupConfig();
+            showToast('Foto Removida', 'Imagem da promoção removida.');
         }
 
         function savePromoPopupConfig(e) {
             e.preventDefault();
-            const s1 = (document.getElementById('promo-staff-1')?.value || '').trim();
-            const rawS2 = (document.getElementById('promo-staff-2')?.value || '').trim();
-            const s2 = rawS2 && rawS2 !== s1 ? rawS2 : '';
+            const rawPros = Array.from(document.querySelectorAll('#promo-staff-list .promo-staff-select'))
+                .map(sel => sel.value.trim())
+                .filter(Boolean);
+            const linkedStaffList = Array.from(new Set(rawPros));
+
             state.promoPopup = {
                 active: document.getElementById('promo-active-toggle').checked,
                 badge: document.getElementById('promo-badge').value.trim() || 'Oferta Exclusiva',
@@ -4151,8 +4384,9 @@
                 title: document.getElementById('promo-title').value.trim(),
                 description: document.getElementById('promo-description').value.trim(),
                 linkedItemId: document.getElementById('promo-linked-item').value || '',
-                linkedStaff1: s1,
-                linkedStaff2: s2,
+                linkedStaffList,
+                linkedStaff1: linkedStaffList[0] || '',
+                linkedStaff2: linkedStaffList[1] || '',
                 priceText: document.getElementById('promo-price-text').value.trim(),
                 oldPriceText: document.getElementById('promo-old-price-text').value.trim(),
                 ctaText: document.getElementById('promo-cta-text').value.trim() || 'Quero Aproveitar Essa Oferta',
@@ -4167,9 +4401,9 @@
             showToast('Promoção Salva!', 'Configurações da janela promocional atualizadas.');
         }
 
-        function openPromoPopupModal(forcePreview = false) {
+        function openPromoPopupModal(forceOpen = false) {
             const p = Object.assign({}, DEFAULT_PROMO_POPUP, state.promoPopup || {});
-            if (!forcePreview && !p.active) return;
+            if (!forceOpen && !p.active) return;
 
             document.getElementById('client-promo-badge').innerText = p.badge || 'Oferta Exclusiva';
             document.getElementById('client-promo-script').innerText = p.scriptTitle || 'Seu Momento de Brilhar';
@@ -4177,18 +4411,10 @@
             document.getElementById('client-promo-description').innerText = p.description || '';
             document.getElementById('client-promo-cta').innerText = p.ctaText || 'Quero Aproveitar Essa Oferta';
 
-            const imgWrap = document.getElementById('client-promo-image-wrap');
-            const imgEl = document.getElementById('client-promo-image');
-            if (p.image && p.image.trim()) {
-                imgEl.src = p.image;
-                imgWrap.classList.remove('hidden');
-            } else {
-                imgWrap.classList.add('hidden');
-            }
-
             const priceBox = document.getElementById('client-promo-price-box');
             const oldPriceEl = document.getElementById('client-promo-old-price');
             const priceEl = document.getElementById('client-promo-price');
+
             if (p.priceText || p.oldPriceText) {
                 priceBox.classList.remove('hidden');
                 oldPriceEl.innerText = p.oldPriceText || '';
@@ -4197,6 +4423,15 @@
                 priceEl.classList.toggle('hidden', !p.priceText);
             } else {
                 priceBox.classList.add('hidden');
+            }
+
+            const imgWrap = document.getElementById('client-promo-image-wrap');
+            const imgEl = document.getElementById('client-promo-image');
+            if (p.image && p.image.trim()) {
+                imgEl.src = p.image;
+                imgWrap.classList.remove('hidden');
+            } else {
+                imgWrap.classList.add('hidden');
             }
 
             document.getElementById('promo-popup-modal').classList.remove('hidden');
@@ -4210,7 +4445,8 @@
             const p = state.promoPopup || {};
             closePromoPopupModal();
             if (p.linkedItemId) {
-                const chosenPros = resolveItemStaffList(p.linkedItemId, [p.linkedStaff1, p.linkedStaff2].filter(Boolean).join(' & '));
+                const promoPros = normalizePromoStaffList(p);
+                const chosenPros = resolveItemStaffList(p.linkedItemId, promoPros.join(' & '));
                 if (chosenPros.length > 0) {
                     selectedServiceStaffMap[p.linkedItemId] = chosenPros.join(' & ');
                     renderClientServices();
@@ -4229,40 +4465,86 @@
             }
         }
 
-        /* Equipe, fotos, horários, dias e PIN */
+        /* Equipe, fotos das profissionais, dias e horários */
         function handleNewStaffPhotoFile(event) {
             const file = event.target.files && event.target.files[0];
             if (!file) return;
-            compressImageFile(file, 480, (compressedDataUrl) => {
-                newStaffPhotoBuffer = compressedDataUrl;
+            compressImageFile(file, 480, (compressed) => {
+                newStaffPhotoBuffer = compressed;
                 document.getElementById('new-staff-photo-url').value = '';
                 const prev = document.getElementById('new-staff-photo-preview');
-                prev.innerHTML = `<img src="${compressedDataUrl}" alt="Prévia" class="w-full h-full object-cover">`;
+                prev.innerHTML = `<img src="${compressed}" alt="Prévia" class="w-full h-full object-cover">`;
             });
         }
 
-        function previewNewStaffPhotoUrl(urlVal) {
-            const clean = (urlVal || '').trim();
+        function previewNewStaffPhotoUrl(url) {
+            const clean = (url || '').trim();
             newStaffPhotoBuffer = clean;
             const prev = document.getElementById('new-staff-photo-preview');
             if (clean) {
-                prev.innerHTML = `<img src="${clean}" alt="Prévia" onerror="this.style.display='none';" class="w-full h-full object-cover">`;
+                prev.innerHTML = `<img src="${clean}" alt="Prévia" onerror="this.parentElement.innerHTML='<i class=\\'fa-solid fa-user\\'></i>';" class="w-full h-full object-cover">`;
             } else {
                 prev.innerHTML = `<i class="fa-solid fa-user"></i>`;
             }
         }
 
+        function handleExistingStaffPhotoFile(staffIdx, event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file || !state.staff[staffIdx]) return;
+            compressImageFile(file, 480, (compressed) => {
+                state.staff[staffIdx].photo = compressed;
+                saveState();
+                renderProStaff();
+                renderPublicProfessionals();
+                showToast('Foto Atualizada', `Foto de ${state.staff[staffIdx].name} salva.`);
+            });
+        }
+
+        function removeStaffPhoto(staffIdx) {
+            if (!state.staff[staffIdx]) return;
+            state.staff[staffIdx].photo = '';
+            saveState();
+            renderProStaff();
+            renderPublicProfessionals();
+            showToast('Foto Removida', `Exibindo iniciais de ${state.staff[staffIdx].name}.`);
+        }
+
         function renderProStaff() {
             const list = document.getElementById('pro-staff-list');
+            const shortDayNames = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+
             list.innerHTML = state.staff.map((st, sIdx) => {
                 const initials = getInitials(st.name);
                 const hasPhoto = Boolean(st.photo && st.photo.trim());
                 const photoUrlValue = hasPhoto && st.photo.startsWith('data:') ? '' : (st.photo || '');
+                const stDays = st.workingDays || state.weekdays;
+                const stSlots = (Array.isArray(st.workingSlots) ? st.workingSlots : state.slots).slice().sort();
+                const allSlotsUnion = Array.from(new Set([...state.slots, ...stSlots])).sort();
 
                 const avatarPreview = hasPhoto
                     ? `<img src="${st.photo}" alt="${st.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-16 h-16 rounded-full object-cover border-2 border-gold shrink-0">
                        <div style="display:none;" class="w-16 h-16 rounded-full bg-olive text-gold-bronze border-2 border-gold flex items-center justify-center font-serif font-bold text-base shrink-0">${initials}</div>`
                     : `<div class="w-16 h-16 rounded-full bg-olive text-gold-bronze border-2 border-gold flex items-center justify-center font-serif font-bold text-base shrink-0">${initials}</div>`;
+
+                const weekdayCheckboxes = shortDayNames.map((dLabel, dIdx) => {
+                    const active = Boolean(stDays[dIdx]);
+                    return `
+                        <label class="px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer flex items-center space-x-1 ${active ? 'bg-olive text-gold border-olive' : 'bg-white text-olive/70 border-gold-bronze/40'}">
+                            <input type="checkbox" ${active ? 'checked' : ''} onchange="toggleStaffWorkingDay('${st.id}', ${dIdx}, this.checked)" class="accent-[#DAA520]">
+                            <span>${dLabel}</span>
+                        </label>
+                    `;
+                }).join('');
+
+                const slotCheckboxes = allSlotsUnion.map(slot => {
+                    const active = stSlots.includes(slot);
+                    return `
+                        <label class="px-2 py-1 rounded-lg border text-[11px] font-bold cursor-pointer flex items-center space-x-1 ${active ? 'bg-olive text-gold border-olive' : 'bg-white text-olive/60 border-gold-bronze/40'}">
+                            <input type="checkbox" ${active ? 'checked' : ''} onchange="toggleStaffWorkingSlot('${st.id}', '${slot}', this.checked)" class="accent-[#DAA520]">
+                            <span>${slot}</span>
+                        </label>
+                    `;
+                }).join('');
 
                 const serviceCheckboxes = state.services.map(srv => {
                     const checked = (st.serviceIds || []).includes(srv.id);
@@ -4316,6 +4598,23 @@
 
                         <textarea rows="2" onchange="updateStaffField(${sIdx}, 'bio', this.value)" placeholder="Breve descrição da profissional..." class="w-full px-2.5 py-1.5 rounded-lg border border-gold-bronze/50 bg-white text-xs">${st.bio || ''}</textarea>
 
+                        <div class="p-2.5 rounded-xl bg-white border border-gold-bronze/35 space-y-2">
+                            <span class="text-[10px] font-bold uppercase text-terracotta block">Dias de Atendimento de ${st.name}:</span>
+                            <div class="flex flex-wrap gap-1">${weekdayCheckboxes}</div>
+
+                            <div class="pt-1.5 border-t border-cream-alt space-y-1.5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-[10px] font-bold uppercase text-terracotta">Horários de Atendimento:</span>
+                                    <div class="flex items-center gap-1">
+                                        <input type="time" id="staff-new-slot-${st.id}" class="px-2 py-0.5 rounded-lg border border-gold-bronze/50 bg-cream text-[11px]">
+                                        <button type="button" onclick="addStaffWorkingSlot('${st.id}')" class="px-2 py-0.5 rounded-lg bg-olive text-gold text-[10px] font-bold">+</button>
+                                        <button type="button" onclick="useStudioSlotsForStaff('${st.id}')" class="px-2 py-0.5 rounded-lg bg-cream-alt hover:bg-gold-bronze/30 text-olive border border-gold-bronze/50 text-[10px] font-bold">Usar Studio</button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-1 max-h-28 overflow-y-auto custom-scrollbar">${slotCheckboxes}</div>
+                            </div>
+                        </div>
+
                         <div>
                             <span class="text-[10px] font-bold uppercase text-olive/70 block mb-1.5">Procedimentos que realiza:</span>
                             <div class="grid grid-cols-2 gap-1.5 max-h-36 overflow-y-auto custom-scrollbar">${serviceCheckboxes}</div>
@@ -4325,46 +4624,80 @@
             }).join('');
         }
 
-        function handleExistingStaffPhotoFile(staffIdx, event) {
-            const file = event.target.files && event.target.files[0];
-            if (!file) return;
-            compressImageFile(file, 480, (compressedDataUrl) => {
-                if (!state.staff[staffIdx]) return;
-                state.staff[staffIdx].photo = compressedDataUrl;
-                saveState();
-                renderProStaff();
-                renderPublicProfessionals();
-                showToast('Foto Atualizada', `Foto de ${state.staff[staffIdx].name} salva.`);
-            });
-        }
-
-        function removeStaffPhoto(staffIdx) {
-            if (!state.staff[staffIdx]) return;
-            state.staff[staffIdx].photo = '';
+        function toggleStaffWorkingDay(staffId, dayIdx, checked) {
+            const st = state.staff.find(s => s.id === staffId);
+            if (!st) return;
+            st.workingDays = Object.assign({}, state.weekdays, st.workingDays || {});
+            st.workingDays[dayIdx] = Boolean(checked);
             saveState();
             renderProStaff();
             renderPublicProfessionals();
-            showToast('Foto Removida', 'Exibindo iniciais estilizadas.');
+            renderClientAvailableSlots();
+        }
+
+        function toggleStaffWorkingSlot(staffId, slot, checked) {
+            const st = state.staff.find(s => s.id === staffId);
+            if (!st) return;
+            const current = new Set(Array.isArray(st.workingSlots) ? st.workingSlots : state.slots);
+            if (checked) {
+                current.add(slot);
+            } else {
+                current.delete(slot);
+            }
+            st.workingSlots = Array.from(current).sort();
+            saveState();
+            renderProStaff();
+            renderPublicProfessionals();
+            renderClientAvailableSlots();
+        }
+
+        function addStaffWorkingSlot(staffId) {
+            const inp = document.getElementById(`staff-new-slot-${staffId}`);
+            if (!inp || !inp.value) return;
+            const val = inp.value;
+            const st = state.staff.find(s => s.id === staffId);
+            if (!st) return;
+            st.workingSlots = Array.from(new Set([...(Array.isArray(st.workingSlots) ? st.workingSlots : []), val])).sort();
+            if (!state.slots.includes(val)) {
+                state.slots.push(val);
+                state.slots.sort();
+            }
+            saveState();
+            renderProStaff();
+            renderProConfig();
+            renderPublicProfessionals();
+            renderClientAvailableSlots();
+        }
+
+        function useStudioSlotsForStaff(staffId) {
+            const st = state.staff.find(s => s.id === staffId);
+            if (!st) return;
+            st.workingSlots = [...state.slots].sort();
+            st.workingDays = { ...state.weekdays };
+            saveState();
+            renderProStaff();
+            renderPublicProfessionals();
+            renderClientAvailableSlots();
         }
 
         function updateStaffField(idx, field, val) {
             if (!state.staff[idx]) return;
             state.staff[idx][field] = val;
             saveState();
-            renderProStaffFilter();
+            renderProStaff();
             renderProCombos();
             renderPromoPopupConfig();
             renderPublicProfessionals();
-            renderClientServices();
+            renderProStaffFilter();
         }
 
         function toggleStaffService(staffId, serviceId, checked) {
             const st = state.staff.find(s => s.id === staffId);
             if (!st) return;
             st.serviceIds = st.serviceIds || [];
-            if (checked) {
-                if (!st.serviceIds.includes(serviceId)) st.serviceIds.push(serviceId);
-            } else {
+            if (checked && !st.serviceIds.includes(serviceId)) {
+                st.serviceIds.push(serviceId);
+            } else if (!checked) {
                 st.serviceIds = st.serviceIds.filter(id => id !== serviceId);
             }
             saveState();
@@ -4374,11 +4707,10 @@
         function handleAddStaff(e) {
             e.preventDefault();
             const name = document.getElementById('new-staff-name').value.trim();
-            const role = document.getElementById('new-staff-role').value.trim() || 'Especialista Studio La Belleza';
-            const instagram = document.getElementById('new-staff-instagram').value.trim() || '@studiolabelleza_';
-            const urlFieldVal = document.getElementById('new-staff-photo-url').value.trim();
-            const photo = newStaffPhotoBuffer || urlFieldVal || '';
-
+            const role = document.getElementById('new-staff-role').value.trim() || 'Especialista';
+            const instagram = document.getElementById('new-staff-instagram').value.trim();
+            const urlField = document.getElementById('new-staff-photo-url').value.trim();
+            const photo = newStaffPhotoBuffer || urlField || '';
             if (!name) return;
 
             state.staff.push({
@@ -4389,21 +4721,22 @@
                 email: '',
                 photo,
                 bio: 'Profissional dedicada ao cuidado e bem-estar no Studio La Belleza.',
-                serviceIds: state.services.map(s => s.id)
+                serviceIds: state.services.map(s => s.id),
+                workingDays: { ...state.weekdays },
+                workingSlots: [...state.slots].sort()
             });
 
             newStaffPhotoBuffer = '';
-            document.getElementById('new-staff-photo-preview').innerHTML = `<i class="fa-solid fa-user"></i>`;
-
             saveState();
             renderProStaff();
-            renderProStaffFilter();
             renderProCombos();
             renderPromoPopupConfig();
             renderPublicProfessionals();
+            renderProStaffFilter();
             renderClientServices();
             e.target.reset();
-            showToast('Profissional Adicionada', `${name} foi incluída na equipe.`);
+            document.getElementById('new-staff-photo-preview').innerHTML = `<i class="fa-solid fa-user"></i>`;
+            showToast('Profissional Adicionada', `${name} agora faz parte da equipe.`);
         }
 
         function removeStaff(id) {
@@ -4411,19 +4744,18 @@
             state.staff = state.staff.filter(s => s.id !== id);
             saveState();
             renderProStaff();
-            renderProStaffFilter();
             renderProCombos();
             renderPromoPopupConfig();
             renderPublicProfessionals();
+            renderProStaffFilter();
             renderClientServices();
-            showToast('Removida', 'Profissional removida da equipe.');
         }
 
         function renderProConfig() {
-            const dayNames = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
-            document.getElementById('pro-weekdays-list').innerHTML = dayNames.map((label, idx) => `
-                <label class="flex items-center justify-between px-3 py-2 rounded-xl bg-cream border border-gold-bronze/35 text-xs cursor-pointer">
-                    <span class="font-semibold text-olive">${label}</span>
+            const dayNames = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            document.getElementById('pro-weekdays-list').innerHTML = dayNames.map((dName, idx) => `
+                <label class="flex items-center justify-between bg-cream px-3 py-2 rounded-xl border border-gold-bronze/40 text-xs cursor-pointer">
+                    <span class="font-semibold text-olive">${dName}</span>
                     <input type="checkbox" ${state.weekdays[idx] ? 'checked' : ''} onchange="toggleWeekday(${idx}, this.checked)" class="w-4 h-4 accent-[#354931]">
                 </label>
             `).join('');
@@ -4431,16 +4763,17 @@
             document.getElementById('pro-slots-list').innerHTML = state.slots.map(slot => `
                 <span class="px-2.5 py-1 rounded-full bg-cream border border-gold-bronze/60 text-xs font-bold text-olive flex items-center space-x-1.5">
                     <span>${slot}</span>
-                    <button type="button" onclick="removeTimeSlot('${slot}')" class="text-olive/40 hover:text-terracotta"><i class="fa-solid fa-xmark"></i></button>
+                    <button type="button" onclick="removeTimeSlot('${slot}')" class="text-olive/40 hover:text-terracotta">
+                        <i class="fa-solid fa-xmark text-[10px]"></i>
+                    </button>
                 </span>
             `).join('');
         }
 
-        function toggleWeekday(dayIdx, checked) {
-            state.weekdays[dayIdx] = checked;
+        function toggleWeekday(idx, checked) {
+            state.weekdays[idx] = checked;
             saveState();
             renderClientAvailableSlots();
-            renderPublicProfessionals();
         }
 
         function addTimeSlot() {
@@ -4449,19 +4782,34 @@
             if (!state.slots.includes(val)) {
                 state.slots.push(val);
                 state.slots.sort();
+                state.staff.forEach(st => {
+                    if (!Array.isArray(st.workingSlots)) st.workingSlots = [...state.slots];
+                    if (!st.workingSlots.includes(val)) {
+                        st.workingSlots.push(val);
+                        st.workingSlots.sort();
+                    }
+                });
                 saveState();
                 renderProConfig();
-                renderClientAvailableSlots();
+                renderProStaff();
                 renderPublicProfessionals();
+                renderClientAvailableSlots();
+                showToast('Horário Adicionado', val);
             }
         }
 
         function removeTimeSlot(slot) {
             state.slots = state.slots.filter(s => s !== slot);
+            state.staff.forEach(st => {
+                if (Array.isArray(st.workingSlots)) {
+                    st.workingSlots = st.workingSlots.filter(s => s !== slot);
+                }
+            });
             saveState();
             renderProConfig();
-            renderClientAvailableSlots();
+            renderProStaff();
             renderPublicProfessionals();
+            renderClientAvailableSlots();
         }
 
         function updateProPin() {
@@ -4477,8 +4825,16 @@
             showToast('Senha Atualizada', 'Nova senha do painel salva.');
         }
 
-        /* Utilitários de cópia, colagem, confirmação e toast */
+        /* Auxiliares de área de transferência, confirmação e toast */
         function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+        }
+
+        function fallbackCopy(text) {
             const ta = document.createElement('textarea');
             ta.value = text;
             ta.style.position = 'fixed';
@@ -4491,15 +4847,13 @@
 
         function pasteIntoField(targetId) {
             pasteTargetId = targetId;
-            const input = document.getElementById(targetId);
-            if (input) input.focus();
-
             if (navigator.clipboard && navigator.clipboard.readText) {
                 navigator.clipboard.readText().then(txt => {
-                    if (txt && input) {
-                        input.value = txt.trim();
-                        input.dispatchEvent(new Event('keyup'));
-                        showToast('Colado!', 'Texto inserido na busca.');
+                    if (txt) {
+                        const el = document.getElementById(targetId);
+                        el.value = txt.trim();
+                        el.dispatchEvent(new Event('keyup'));
+                        showToast('Colado!', 'Texto inserido.');
                     } else {
                         openPasteModal();
                     }
@@ -4510,10 +4864,10 @@
         }
 
         function openPasteModal() {
-            const box = document.getElementById('paste-fallback-input');
-            box.value = '';
+            const inp = document.getElementById('paste-fallback-input');
+            inp.value = '';
             document.getElementById('paste-modal').classList.remove('hidden');
-            setTimeout(() => box.focus(), 60);
+            setTimeout(() => inp.focus(), 80);
         }
 
         function closePasteModal() {
@@ -4522,11 +4876,10 @@
 
         function confirmPasteFallback() {
             const txt = document.getElementById('paste-fallback-input').value.trim();
-            const target = document.getElementById(pasteTargetId);
-            if (target && txt) {
-                target.value = txt;
-                target.dispatchEvent(new Event('keyup'));
-                showToast('Inserido!', 'Texto aplicado na busca.');
+            if (pasteTargetId && txt) {
+                const el = document.getElementById(pasteTargetId);
+                el.value = txt;
+                el.dispatchEvent(new Event('keyup'));
             }
             closePasteModal();
         }
@@ -4537,7 +4890,7 @@
             const yesBtn = document.getElementById('confirm-modal-yes');
             yesBtn.onclick = () => {
                 closeConfirmModal();
-                onYes();
+                if (typeof onYes === 'function') onYes();
             };
             document.getElementById('confirm-modal').classList.remove('hidden');
         }
@@ -4554,19 +4907,23 @@
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
-            }, 3400);
+            }, 3200);
         }
 
         /* Inicialização */
-        window.addEventListener('DOMContentLoaded', () => {
-            const dateInput = document.getElementById('booking-date');
-            if (dateInput) dateInput.min = todayISO;
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateInp = document.getElementById('booking-date');
+            dateInp.min = todayISO;
+            dateInp.value = todayISO;
 
-            const dobInput = document.getElementById('client-dob');
-            if (dobInput) dobInput.max = todayISO;
+            const dobInp = document.getElementById('client-dob');
+            if (dobInp) dobInp.max = todayISO;
 
+            document.getElementById('current-pin-display').innerText = state.proPin;
             bindSecretPanelTriggers();
+
             refreshAllViewsAfterSync();
+            navigateMainTab('agendar');
             initFirebaseRealtimeSync();
         });
     </script>
